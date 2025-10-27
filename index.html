@@ -1,0 +1,3469 @@
+<!DOCTYPE html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;">
+  <meta charset="UTF-8">
+  <title>نظام المختبرات الطبي لمستوصف علاو الطبي</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    html, body {
+      font-family: Arial, sans-serif;
+      margin: 0; padding: 0;
+      background: #f5f7fa;
+      color: #222;
+      min-height: 100vh;
+    }
+    header {
+      background: #4682B4;
+      color: #fff;
+      padding: 1rem 0.5rem;
+      text-align: center;
+    }
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    main {
+      max-width: 900px;
+      margin: 1rem auto;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 16px rgba(0,0,0,.05);
+      padding: 1rem;
+    }
+    nav {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+    nav button {
+      background: #4682B4;
+      color: white;
+      border: none;
+      padding: 0.7em 1.4em;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1em;
+      transition: background 0.2s;
+    }
+    nav button.active, nav button:hover {
+      background: #28527a;
+    }
+
+    section {
+      display: none;
+      margin-top: 1rem;
+    }
+    section.active {
+      display: block;
+    }
+    form {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+      background: #f3f7fb;
+      padding: 1rem;
+      border-radius: 8px;
+    }
+    .bulk-form {
+      flex-direction: column !important;
+      gap: 0.5rem !important;
+      background: #e7ebf1 !important;
+    }
+    form label {
+      flex-basis: 100%;
+      font-weight: bold;
+      margin-bottom: 0.2em;
+    }
+    form input, form select, form textarea {
+      flex: 1 1 220px;
+      padding: 0.5em;
+      border: 1px solid #b2becd;
+      border-radius: 4px;
+      margin-bottom: 0.7em;
+      font-size: 1em;
+    }
+    form button {
+      background: #4682B4;
+      color: #fff;
+      border: none;
+      padding: 0.7em 1.6em;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 0.6em;
+      font-size: 1em;
+      align-self: flex-end;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      margin-bottom: 1.5rem;
+    }
+    table th, table td {
+      border: 1px solid #d0d6e1;
+      padding: 0.6em 0.4em;
+      text-align: left;
+    }
+    table th {
+      background: #f0f4f9;
+    }
+    .actions {
+      display: flex;
+      gap: 0.5em;
+    }
+    .actions button {
+      padding: 0.3em 0.8em;
+      font-size: 0.95em;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+      background: #d9e7fa;
+      color: #28527a;
+      transition: background 0.2s;
+    }
+    .actions button:hover {
+      background: #bcd5f6;
+    }
+    .print-section {
+      background: #fff;
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 2em;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    }
+    .hide-print {
+      display: none;
+    }
+    @media (max-width: 650px) {
+      main {
+        padding: 0.5rem;
+      }
+      nav {
+        flex-direction: column;
+        gap: 0.3rem;
+      }
+      form {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+    }
+    @media print {
+      body * { visibility: hidden !important; }
+      .print-section, .print-section * {
+        visibility: visible !important;
+      }
+      .print-section {
+        position: absolute;
+        left: 0; top: 0; width: 100% !important;
+        margin: 0; padding: 0;
+        box-shadow: none;
+        border: none;
+      }
+      .hide-print { display: none !important; }
+      
+      /* Enhanced print styling */
+      .print-report-container {
+        min-height: 29.7cm; /* A4 height */
+        width: 21cm; /* A4 width */
+        margin: 0;
+        padding: 1cm;
+        box-sizing: border-box;
+        position: relative;
+        line-height: 1.2; /* Reduced line height */
+      }
+      .print-content {
+        padding-bottom: 1cm; /* Space for footer */
+      }
+      .print-footer {
+        position: absolute;
+        bottom: 0.5cm;
+        left: 0;
+        width: 100%;
+        text-align: center;
+        padding-top: 0.3cm;
+        border-top: 3px solid #c62828; /* Red border for footer */
+        font-weight: bold;
+        color: #080202; /* Red text */
+        background-color: white;
+        line-height: 1
+      }
+      .print-patient-info {
+        background-color: #f0f7ff;
+        border-left: 4px solid #c62828; /* Red left border */
+        padding: 10px;
+        margin-bottom: 15px;
+      }
+      .print-test-category {
+        margin-bottom: 10px;
+      }
+      .print-test-category h3 {
+        background: linear-gradient(to right, #c62828, #ff5252); /* Red gradient */
+        color: white;
+        padding: 6px 10px;
+        margin: 0;
+        border-radius: 4px 4px 0 0;
+        font-weight: bold;
+        font-size: 16px;
+      }
+      .print-test-category table {
+        width: 100%;
+        border-collapse: collapse;
+        border: 1px solid #d0d6e1;
+      }
+      .print-test-category table th {
+        background-color: #ffebee; /* Light red */
+        color: #c62828; /* Red text */
+        font-weight: bold;
+        text-align: left;
+        padding: 6px;
+        border-bottom: 2px solid #ff8a80; /* Medium red */
+      }
+      .print-test-category table td {
+        padding: 4px 6px;
+        border-bottom: 1px solid #eee;
+      }
+      .print-test-positive {
+        color: #c62828;
+        font-weight: bold;
+      }
+      .print-test-negative {
+        color: #2e7d32;
+        font-weight: bold;
+      }
+      .print-test-header {
+        background-color: #c62828; /* Bright red */
+        color: white;
+        text-align: center;
+        padding: 12px;
+        margin-bottom: 15px;
+        border-radius: 5px;
+        font-weight: bold;
+      }
+      .print-generated {
+        font-size: 0.9em;
+        color: #666;
+        text-align: right;
+        margin-top: 10px;
+      }
+      /* Compact report styles */
+      .print-report-container p {
+        margin: 5px 0;
+      }
+      .print-test-category table tr td {
+        padding: 3px 6px;
+      }
+    }
+    .search-bar {
+      display: flex;
+      gap: 0.5em;
+      margin-bottom: 1em;
+      flex-wrap: wrap;
+    }
+    .search-bar input {
+      flex: 1 1 220px;
+      padding: 0.5em;
+      border: 1px solid #b2becd;
+      border-radius: 4px;
+    }
+    .no-data {
+      color: #888;
+      font-style: italic;
+      margin: 1rem 0;
+      text-align: center;
+    }
+    .bulk-example {
+      color: #555;
+      background: #e7ebf1;
+      padding: 0.5em;
+      border-radius: 5px;
+      font-size: 0.93em;
+      margin-bottom: 0.4em;
+    }
+    .success-message {
+      color: green;
+      font-weight: bold;
+      margin-bottom: 0.7em;
+    }
+    .error-message {
+      color: #b90000;
+      font-weight: bold;
+      margin-bottom: 0.7em;
+    }
+    
+    /* Test Category Styling */
+    .test-category {
+      margin-bottom: 1.5rem;
+      border: 1px solid #e0e7f0;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .category-header {
+      background: #e8f0fa;
+      padding: 0.7rem 1rem;
+      font-weight: bold;
+      color: #2c5282;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .category-header:hover {
+      background: #dae4f2;
+    }
+    .category-tests {
+      padding: 0.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+    .category-tests.collapsed {
+      display: none;
+    }
+    
+    /* Test Item Styling */
+    .test-type-item {
+      background: #f8fafc;
+      border: 1px solid #e0e7f0;
+      border-radius: 6px;
+      padding: 1rem;
+      flex: 1 1 230px;
+      transition: background-color 0.2s;
+    }
+    .test-type-item.selected {
+      background: #ebf5ff;
+      border-color: #b2d5ff;
+    }
+    .test-type-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .test-checkbox {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      margin-top: 0.25rem;
+    }
+    .test-label {
+      font-weight: bold;
+      font-size: 1.05em;
+      cursor: pointer;
+    }
+    .normal-range {
+      display: block;
+      font-size: 0.9em;
+      color: #667788;
+      margin-top: 0.3rem;
+    }
+    .test-result-input {
+      display: none;
+      margin-top: 0.5rem;
+      width: 100%;
+    }
+    .test-result-input.visible {
+      display: block;
+    }
+    .test-result-radio {
+      display: none;
+      margin-top: 0.5rem;
+    }
+    .test-result-radio.visible {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .radio-option {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+    }
+    .radio-option input[type="radio"] {
+      margin: 0;
+      cursor: pointer;
+    }
+    
+    /* Modal Styling */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-content {
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 600px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-title {
+      color: #4682B4;
+      margin-top: 0;
+      margin-bottom: 1rem;
+    }
+    .modal-actions {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 1.5rem;
+    }
+    
+    /* Test Management Styling */
+    .test-management {
+      margin-top: 1rem;
+    }
+    .test-management-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    .test-management-buttons {
+      display: flex;
+      gap: 0.5rem;
+    }
+    .add-test-btn {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      padding: 0.6em 1.4em;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .add-category-btn {
+      background: #FF9800;
+      color: white;
+      border: none;
+      padding: 0.6em 1.4em;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .custom-tests-list {
+      margin-top: 1rem;
+    }
+    .abnormal-value {
+      color: #e53e3e;
+      font-weight: bold;
+    }
+    .test-edit-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .test-edit-category {
+      background: #f5f7fa;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+    .test-edit-category-title {
+      font-weight: bold;
+      color: #4682B4;
+      margin-top: 0;
+      margin-bottom: 0.8rem;
+    }
+    .form-footer {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      margin-top: 1rem;
+    }
+    .submit-tests-btn {
+      background: #4682B4;
+      color: white;
+      padding: 0.8em 2em;
+      margin-top: 1rem;
+      display: block;
+      width: fit-content;
+    }
+    .selected-count {
+      background: #e0f0ff;
+      padding: 0.3em 0.7em;
+      border-radius: 20px;
+      font-size: 0.9em;
+      color: #4682B4;
+      font-weight: bold;
+    }
+    .info-header {
+      color: #4682B4;
+      font-size: 1.2em;
+      margin: 0;
+    }
+    .test-results-table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 0;
+    }
+    .test-results-table th {
+      background-color: #f0f4f9;
+      text-align: left;
+      padding: 8px;
+      font-weight: bold;
+    }
+    .test-results-table td {
+      padding: 8px;
+      border-bottom: 1px solid #eee;
+    }
+    .result-category {
+      background-color: #f5f7fa;
+      font-weight: bold;
+      color: #4682B4;
+    }
+    .cancel-btn {
+      background: #f0f0f0;
+      color: #666;
+    }
+    .delete-btn {
+      background: #ffebee;
+      color: #c62828;
+    }
+    .edit-btn {
+      background: #e3f2fd;
+      color: #1565c0;
+    }
+    .category-management {
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid #e0e7f0;
+    }
+    .categories-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+    .category-card {
+      background: #f0f4f9;
+      border: 1px solid #d0d6e1;
+      border-radius: 6px;
+      padding: 1rem;
+      flex: 1 1 200px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .category-name {
+      font-weight: bold;
+    }
+    .result-positive {
+      color: #c62828;
+      font-weight: bold;
+    }
+    .result-negative {
+      color: #2e7d32;
+      font-weight: bold;
+    }
+    .input-type-option {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .input-type-label {
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+    }
+    
+    /* Language toggle styling */
+    .lang-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lang-toggle button {
+      background: #28527a;
+      border: none;
+      color: white;
+      padding: 0.5em 1em;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background-color 0.2s;
+    }
+    .lang-toggle button:hover {
+      background: #1b3c5e;
+    }
+    
+    /* RTL support */
+    html[dir="rtl"] .actions,
+    html[dir="rtl"] .test-management-buttons,
+    html[dir="rtl"] .modal-actions {
+      flex-direction: row-reverse;
+    }
+    
+    html[dir="rtl"] table th, 
+    html[dir="rtl"] table td {
+      text-align: right;
+    }
+    
+    html[dir="rtl"] form button,
+    html[dir="rtl"] .submit-tests-btn {
+      align-self: flex-start;
+    }
+    
+    html[dir="rtl"] .test-type-header {
+      flex-direction: row-reverse;
+    }
+    
+    html[dir="rtl"] .category-header,
+    html[dir="rtl"] .test-management-header {
+      flex-direction: row-reverse;
+    }
+    
+    /* Print header and footer styles */
+    .print-header {
+      width: 100%;
+      margin-bottom: 1em;
+      text-align: center;
+    }
+    .print-header img {
+      max-width: 100%;
+      height: auto;
+    }
+    .print-footer {
+      margin-top: 1em;
+      text-align: center;
+      font-size: 0.95em;
+      padding-top: 1em;
+      border-top: 1px solid #eee;
+    }
+
+    /* Tabs styles */
+    .tabs-container {
+      margin-top: 1rem;
+    }
+    .tabs-header {
+      display: flex;
+      border-bottom: 1px solid #ddd;
+      margin-bottom: 1rem;
+    }
+    .tab-link {
+      padding: 0.6rem 1rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      border-bottom: none;
+      background: #f5f7fa;
+      margin-right: 0.3rem;
+      border-top-left-radius: 4px;
+      border-top-right-radius: 4px;
+    }
+    .tab-link.active {
+      border-color: #ddd;
+      background: white;
+      margin-bottom: -1px;
+      padding-bottom: calc(0.6rem + 1px);
+    }
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+    }
+    
+    /* User controls in header */
+    .user-controls {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+    .user-controls button {
+      background: #28527a;
+      border: none;
+      color: white;
+      padding: 0.4em 0.8em;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.9em;
+      transition: background-color 0.2s;
+    }
+    .user-controls button:hover {
+      background: #1b3c5e;
+    }
+    
+    /* Login screen */
+    .login-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #4682B4, #1b3c5e);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    .login-container {
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+    }
+    .login-header {
+      margin-bottom: 2rem;
+    }
+    .login-header h1 {
+      color: #4682B4;
+      margin-bottom: 0.5rem;
+    }
+    .logo-container {
+      margin-bottom: 1.5rem;
+      display: flex;
+      justify-content: center;
+    }
+    .logo-animation {
+      width: 100px;
+      height: 100px;
+      animation: pulse 2s infinite ease-in-out;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+    .login-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      text-align: left;
+    }
+    .login-form label {
+      font-weight: bold;
+    }
+    .login-form input {
+      width: 100%;
+      padding: 0.8rem;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+    .login-form button {
+      padding: 0.8rem;
+      background: #4682B4;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 1rem;
+      transition: background-color 0.2s;
+    }
+    .login-form button:hover {
+      background: #3a6d96;
+    }
+    .login-error {
+      color: #c62828;
+      margin-top: 1rem;
+      text-align: center;
+      font-weight: bold;
+    }
+    
+    /* Header logo */
+    .header-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .header-logo img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+    
+    /* Print history styles */
+    .print-history-table {
+      margin-top: 1rem;
+    }
+    .file-drop-area {
+      border: 2px dashed #b2becd;
+      border-radius: 8px;
+      padding: 2rem;
+      text-align: center;
+      margin: 1rem 0;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    .file-drop-area:hover, .file-drop-area.active {
+      border-color: #4682B4;
+    }
+    .backup-actions {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 1rem;
+    }
+    .backup-btn {
+      padding: 0.8rem 1.5rem;
+      border: none;
+      border-radius: 4px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+    .export-btn {
+      background: #4CAF50;
+      color: white;
+    }
+    .export-btn:hover {
+      background: #43a047;
+    }
+    .import-input {
+      display: none;
+    }
+    .backup-notification {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: rgba(76, 175, 80, 0.9);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 5px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+      z-index: 1000;
+      opacity: 0;
+      transition: opacity 0.3s ease-in-out;
+    }
+    .backup-notification.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <!-- Backup notification (hidden by default) -->
+  <div id="backupNotification" class="backup-notification">Auto backup completed</div>
+
+  <!-- Login Screen -->
+  <div id="loginScreen" class="login-screen" style="display: none;">
+    <div class="login-container">
+      <div class="logo-container">
+        <img src="medlogo.png" alt="Medical Lab Logo" class="logo-animation">
+      </div>
+      <div class="login-header">
+        <h1 id="loginTitle">Medical Laboratory System</h1>
+        <p id="loginSubtitle">Please log in to continue</p>
+      </div>
+      <form id="loginForm" class="login-form">
+        <div>
+          <label for="username" id="usernameLabel">Username</label>
+          <input type="text" id="username" required="" autocomplete="username">
+        </div>
+        <div>
+          <label for="password" id="passwordLabel">Password</label>
+          <input type="password" id="password" required="" autocomplete="current-password">
+        </div>
+        <button type="submit" id="loginButton">Login</button>
+        <div id="loginError" class="login-error"></div>
+      </form>
+    </div>
+  </div>
+
+  <header>
+    <div class="header-content">
+      <div class="header-logo">
+        <img src="medlogo.png" alt="Medical Lab Logo">
+        <div>
+          <h1 id="main-title">Medical Laboratory System</h1>
+          <div id="subtitle" style="font-size:1.1em;">Patient Registration, Test Results &amp; Reporting</div>
+        </div>
+      </div>
+      <div class="user-controls">
+        <div class="lang-toggle">
+          <button id="langToggle" type="button">
+            <span class="lang-text">العربية</span>
+          </button>
+        </div>
+        <button id="backupBtn" type="button" data-key="backup_restore">Backup/Restore</button>
+        <button id="logoutBtn" type="button" data-key="logout">Logout</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <nav>
+      <button type="button" class="tab-btn active" data-tab="register" data-key="register_patient">Register Patient</button>
+      <button type="button" class="tab-btn" data-tab="tests" data-key="record_test">Record Test Result</button>
+      <button type="button" class="tab-btn" data-tab="reports" data-key="reports_search">Reports &amp; Search</button>
+      <button type="button" class="tab-btn" data-tab="test-management" data-key="test_management">Test Management</button>
+    </nav>
+
+    <!-- Patient Registration -->
+    <section id="register" class="active">
+      <h2 data-key="register_patient">Register Patient</h2>
+      <form id="patientForm" autocomplete="off">
+        <div style="flex:1 1 300px;">
+          <label for="name" data-key="full_name">Full Name</label>
+          <input type="text" id="name" required="" maxlength="120">
+        </div>
+        <div>
+          <label for="age" data-key="age">Age</label>
+          <input type="number" id="age" required="" min="0" max="120" step="1">
+        </div>
+        <div>
+          <label for="gender" data-key="gender">Gender (Sex)</label>
+          <select id="gender" required="">
+            <option value="">Select</option>
+            <option value="Male" data-key="male">Male</option>
+            <option value="Female" data-key="female">Female</option>
+          </select>
+        </div>
+        <div style="flex:3 1 400px;">
+          <label for="contact" data-key="contact">Contact Number</label>
+          <input type="tel" id="contact" maxlength="20">
+        </div>
+        <button type="submit" data-key="register">Register</button>
+      </form>
+      <!-- Bulk registration -->
+      <form id="bulkPatientForm" class="bulk-form" autocomplete="off">
+        <label for="bulkPatients">
+          <span data-key="bulk_register">Bulk Register Patients</span>
+          <span style="font-weight:normal; color:#777; font-size:0.95em;" data-key="bulk_format">(Paste CSV: Name, Age, Gender, Contact)</span>
+        </label>
+        <div class="bulk-example" data-key="bulk_example">
+          Example:<br>
+          John Doe, 39, Male, 123456789<br>
+          Jane Smith, 31, Female, 987654321
+        </div>
+        <textarea id="bulkPatients" rows="4" data-key="bulk_placeholder" placeholder="Paste multiple patients, one per line..."></textarea>
+        <button type="submit" data-key="register_bulk">Register Bulk Patients</button>
+        <div id="bulkFeedback"></div>
+      </form>
+      <h3 style="margin-top:1.5em;" data-key="latest_patients">Latest Registered Patients</h3>
+      <div id="patientsList"></div>
+    </section>
+
+    <!-- Record Test Results -->
+    <section id="tests">
+      <h2 data-key="record_test">Record Test Results</h2>
+      
+      <!-- Patient Selection Form -->
+      <form id="patientSelectForm" autocomplete="off">
+        <div class="form-header">
+          <div>
+            <label for="patientSelect" data-key="select_patient">Select Patient</label>
+            <select id="patientSelect" required=""></select>
+          </div>
+          <div>
+            <label for="testDate" data-key="test_date">Test Date</label>
+            <input type="date" id="testDate" required="">
+          </div>
+        </div>
+      </form>
+      
+      <!-- Tests Categories Container -->
+      <div id="testTypesContainer" style="display: none;">
+        <div class="info-header">
+          <span data-key="select_tests_for">Select Tests for <span id="selectedPatientName"></span></span>
+          <span id="selectedTestsCount" class="selected-count">0 tests selected</span>
+        </div>
+        
+        <!-- Test Categories will be generated here -->
+        <div id="testCategoriesContainer"></div>
+        
+        <button type="button" id="submitTestsBtn" class="submit-tests-btn" data-key="save_results">Save Test Results</button>
+      </div>
+      
+      <h3 style="margin-top:1.5em;" data-key="recent_results">Recent Test Results</h3>
+      <div id="testsList"></div>
+    </section>
+
+    <!-- Reports & Search -->
+    <section id="reports">
+      <h2 data-key="reports_search">Reports &amp; Search</h2>
+      
+      <div class="tabs-container">
+        <div class="tabs-header">
+          <div class="tab-link active" data-tab="search-tab" data-key="search_reports">Search Reports</div>
+          <div class="tab-link" data-tab="print-history-tab" data-key="print_history">Print History</div>
+        </div>
+        
+        <!-- Search Tab -->
+        <div id="search-tab" class="tab-content active">
+          <form class="search-bar" id="searchForm" onsubmit="return false;">
+            <input type="text" id="searchQuery" data-key="search_placeholder" placeholder="Patient name, test type, or date">
+            <button type="button" onclick="searchReports()" data-key="search">Search</button>
+            <button type="button" onclick="resetSearch()" style="background:#eee; color:#4682B4;" data-key="reset">Reset</button>
+          </form>
+          <div id="searchResults"></div>
+        </div>
+        
+        <!-- Print History Tab -->
+        <div id="print-history-tab" class="tab-content">
+          <div>
+            <h3 data-key="print_history_title">Print History Records</h3>
+            <div id="printHistoryList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Test Management -->
+    <section id="test-management">
+      <h2 data-key="test_management">Test Management</h2>
+      
+      <div class="test-management-header">
+        <p data-key="test_management_desc">Add, edit or remove lab tests and their normal ranges.</p>
+        <div class="test-management-buttons">
+          <button type="button" class="add-category-btn" onclick="openAddCategoryModal()" data-key="add_category">Add New Category</button>
+          <button type="button" class="add-test-btn" onclick="openAddTestModal()" data-key="add_test">Add New Test</button>
+        </div>
+      </div>
+      
+      <!-- Categories Management -->
+      <div id="categoriesList" class="categories-list"></div>
+      
+      <!-- Tests List -->
+      <div id="customTestsList" class="custom-tests-list"></div>
+    </section>
+  </main>
+
+  <!-- Print Section (hidden, used for printing reports) -->
+  <div id="printArea" class="print-section hide-print"></div>
+
+  <!-- Edit Test Results Modal -->
+  <div id="editTestModal" class="modal">
+    <div class="modal-content">
+      <h2 class="modal-title" data-key="edit_results">Edit Test Results</h2>
+      <form id="editTestForm" class="test-edit-form">
+        <div>
+          <label for="editTestDate" data-key="test_date">Test Date</label>
+          <input type="date" id="editTestDate" required="">
+        </div>
+        
+        <!-- Test categories will be inserted here -->
+        <div id="editTestCategories"></div>
+        
+        <input type="hidden" id="editTestId">
+        
+        <div class="modal-actions">
+          <button type="button" onclick="closeEditModal()" class="cancel-btn" data-key="cancel">Cancel</button>
+          <button type="submit" data-key="update">Update Results</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  
+  <!-- Add New Test Modal -->
+  <div id="addTestModal" class="modal">
+    <div class="modal-content">
+      <h2 class="modal-title" data-key="add_test">Add New Test</h2>
+      <form id="addTestForm">
+        <div>
+          <label for="newTestName" data-key="test_name">Test Name</label>
+          <input type="text" id="newTestName" required="" placeholder="e.g. Total Cholesterol">
+        </div>
+        
+        <div>
+          <label for="newTestCategory" data-key="department_category">Department/Category</label>
+          <select id="newTestCategory" required="">
+            <option value="" data-key="select_department">Select Department</option>
+            <!-- Categories will be dynamically inserted here -->
+          </select>
+        </div>
+        
+        <div>
+          <label for="newTestInputType" data-key="input_type">Input Type</label>
+          <div>
+            <div class="input-type-option">
+              <input type="radio" id="inputTypeNumeric" name="inputType" value="numeric" checked="">
+              <label for="inputTypeNumeric" data-key="numeric_type">Numeric/Text (for regular test values)</label>
+            </div>
+            <div class="input-type-option">
+              <input type="radio" id="inputTypePositiveNegative" name="inputType" value="positiveNegative">
+              <label for="inputTypePositiveNegative" data-key="positive_negative_type">Positive/Negative (for serology tests)</label>
+            </div>
+          </div>
+        </div>
+        
+        <div id="normalRangeField">
+          <label for="newTestNormalRange" data-key="normal_range">Normal Range</label>
+          <input type="text" id="newTestNormalRange" required="" placeholder="e.g. 120-200 mg/dL">
+        </div>
+        
+        <input type="hidden" id="editTestDefId" value="">
+        
+        <div class="modal-actions">
+          <button type="button" onclick="closeAddTestModal()" class="cancel-btn" data-key="cancel">Cancel</button>
+          <button type="submit" id="addTestSubmitBtn" data-key="add_test">Add Test</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  
+  <!-- Add New Category Modal -->
+  <div id="addCategoryModal" class="modal">
+    <div class="modal-content">
+      <h2 class="modal-title" data-key="add_category">Add New Category</h2>
+      <form id="addCategoryForm">
+        <div>
+          <label for="newCategoryName" data-key="category_name">Category/Department Name</label>
+          <input type="text" id="newCategoryName" required="" placeholder="e.g. Microbiology">
+        </div>
+        
+        <div class="modal-actions">
+          <button type="button" onclick="closeAddCategoryModal()" class="cancel-btn" data-key="cancel">Cancel</button>
+          <button type="submit" data-key="add_category">Add Category</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  
+  <!-- Backup/Restore Modal -->
+  <div id="backupModal" class="modal">
+    <div class="modal-content">
+      <h2 class="modal-title" data-key="backup_restore">Backup and Restore</h2>
+      
+      <div>
+        <h3 data-key="export_data">Export Data</h3>
+        <p data-key="export_desc">Download all system data as a backup file. You can use this file to restore the system later.</p>
+        <button id="exportDataBtn" class="backup-btn export-btn" data-key="download_backup">Download Backup</button>
+      </div>
+      
+      <div style="margin-top: 2rem;">
+        <h3 data-key="import_data">Import Data</h3>
+        <p data-key="import_desc">Restore system data from a backup file. This will replace all current data.</p>
+        <div id="fileDropArea" class="file-drop-area" data-key="drop_files">
+          Drop backup file here or click to select
+        </div>
+        <input type="file" id="fileInput" class="import-input" accept=".json">
+        <div id="importFeedback"></div>
+      </div>
+      
+      <div class="modal-actions" style="margin-top: 2rem;">
+        <button onclick="closeBackupModal()" class="cancel-btn" data-key="close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- Default Test Definitions ---
+    const defaultTests = [
+      {
+        id: "BT001",
+        name: "Blood Test",
+        category: "Chemistry",
+        normalRange: "Normal blood parameters",
+        inputType: "numeric"
+      },
+      {
+        id: "VB001",
+        name: "Vitamin B12",
+        category: "Chemistry",
+        normalRange: "200-900 pg/mL",
+        inputType: "numeric"
+      },
+      {
+        id: "UT001",
+        name: "Urine Test",
+        category: "Chemistry",
+        normalRange: "Normal urine parameters",
+        inputType: "numeric"
+      },
+      {
+        id: "HIV001",
+        name: "HIV Antibody",
+        category: "Serology",
+        normalRange: "Negative",
+        inputType: "positiveNegative"
+      },
+      {
+        id: "HEP001",
+        name: "Hepatitis B Surface Antigen",
+        category: "Serology",
+        normalRange: "Negative",
+        inputType: "positiveNegative"
+      }
+    ];
+    
+    // --- Default Test Categories ---
+    const defaultCategories = [
+      "Chemistry",
+      "Haematology",
+      "Serology"
+    ];
+    
+    // --- Language translations ---
+    const translations = {
+      en: {
+        // Header
+        main_title: "Medical Laboratory System",
+        subtitle: "Patient Registration, Test Results & Reporting",
+        
+        // Navigation
+        register_patient: "Register Patient",
+        record_test: "Record Test Result",
+        reports_search: "Reports & Search",
+        test_management: "Test Management",
+        
+        // Patient registration
+        full_name: "Full Name",
+        age: "Age",
+        gender: "Gender (Sex)",
+        male: "Male",
+        female: "Female",
+        contact: "Contact Number",
+        register: "Register",
+        bulk_register: "Bulk Register Patients",
+        bulk_format: "(Paste CSV: Name, Age, Gender, Contact)",
+        bulk_example: "Example:<br>John Doe, 39, Male, 123456789<br>Jane Smith, 31, Female, 987654321",
+        bulk_placeholder: "Paste multiple patients, one per line...",
+        register_bulk: "Register Bulk Patients",
+        latest_patients: "Latest Registered Patients",
+        
+        // Test recording
+        select_patient: "Select Patient",
+        test_date: "Test Date",
+        select_tests_for: "Select Tests for",
+        save_results: "Save Test Results",
+        recent_results: "Recent Test Results",
+        
+        // Reports
+        search_reports: "Search Reports",
+        print_history: "Print History",
+        print_history_title: "Print History Records",
+        search_placeholder: "Patient name, test type, or date",
+        search: "Search",
+        reset: "Reset",
+        no_print_history: "No print history available",
+        
+        // Test management
+        test_management_desc: "Add, edit or remove lab tests and their normal ranges.",
+        add_category: "Add New Category",
+        add_test: "Add New Test",
+        test_name: "Test Name",
+        department_category: "Department/Category",
+        select_department: "Select Department",
+        input_type: "Input Type",
+        numeric_type: "Numeric/Text (for regular test values)",
+        positive_negative_type: "Positive/Negative (for serology tests)",
+        normal_range: "Normal Range",
+        
+        // Actions
+        edit_results: "Edit Test Results",
+        update: "Update Results",
+        cancel: "Cancel",
+        edit: "Edit",
+        delete: "Delete",
+        print: "Print",
+        category_name: "Category/Department Name",
+        close: "Close",
+        
+        // Messages
+        print_footer: "قانية - الشارع العام - خط مأرب - ت :- 777222655- 733200415 - 735198148 - 776600833",
+        no_patients: "No patients registered yet.",
+        no_results: "No test results recorded yet.",
+        no_records: "No test records found.",
+        tests_selected: "tests selected",
+        test_selected: "test selected",
+        
+        // Login
+        login: "Login",
+        username: "Username",
+        password: "Password",
+        login_title: "Medical Laboratory System",
+        login_subtitle: "Please log in to continue",
+        login_error: "Invalid username or password",
+        logout: "Logout",
+        
+        // Backup/Restore
+        backup_restore: "Backup/Restore",
+        export_data: "Export Data",
+        export_desc: "Download all system data as a backup file. You can use this file to restore the system later.",
+        import_data: "Import Data",
+        import_desc: "Restore system data from a backup file. This will replace all current data.",
+        download_backup: "Download Backup",
+        drop_files: "Drop backup file here or click to select",
+        import_success: "Data imported successfully",
+        import_error: "Error importing data: ",
+        invalid_file: "Invalid backup file",
+        auto_backup_message: "Auto backup completed",
+        
+        // Print history
+        printed_by: "Printed by",
+        print_date: "Print Date",
+        patient_name: "Patient Name",
+        print_record: "Print Record",
+        print_again: "Print Again"
+      },
+      ar: {
+        // Header
+        main_title: "نظام المختبر الطبي",
+        subtitle: "تسجيل المرضى، نتائج الفحوصات والتقارير",
+        
+        // Navigation
+        register_patient: "تسجيل مريض",
+        record_test: "تسجيل نتائج الفحص",
+        reports_search: "التقارير والبحث",
+        test_management: "إدارة الفحوصات",
+        
+        // Patient registration
+        full_name: "الاسم الكامل",
+        age: "العمر",
+        gender: "الجنس",
+        male: "ذكر",
+        female: "أنثى",
+        contact: "رقم الاتصال",
+        register: "تسجيل",
+        bulk_register: "تسجيل مرضى متعددين",
+        bulk_format: "(انسخ CSV: الاسم، العمر، الجنس، رقم الاتصال)",
+        bulk_example: "مثال:<br>محمد أحمد، 39، ذكر، 123456789<br>سارة علي، 31، أنثى، 987654321",
+        bulk_placeholder: "ألصق المرضى المتعددين، كل مريض في سطر...",
+        register_bulk: "تسجيل المرضى",
+        latest_patients: "آخر المرضى المسجلين",
+        
+        // Test recording
+        select_patient: "اختر المريض",
+        test_date: "تاريخ الفحص",
+        select_tests_for: "اختر الفحوصات لـ",
+        save_results: "حفظ نتائج الفحص",
+        recent_results: "أحدث نتائج الفحوصات",
+        
+        // Reports
+        search_reports: "البحث في التقارير",
+        print_history: "سجل الطباعة",
+        print_history_title: "سجلات الطباعة",
+        search_placeholder: "اسم المريض، نوع الفحص، أو التاريخ",
+        search: "بحث",
+        reset: "إعادة ضبط",
+        no_print_history: "لا يوجد سجل طباعة متاح",
+        
+        // Test management
+        test_management_desc: "إضافة، تعديل أو إزالة الفحوصات المخبرية ونطاقاتها الطبيعية.",
+        add_category: "إضافة قسم جديد",
+        add_test: "إضافة فحص جديد",
+        test_name: "اسم الفحص",
+        department_category: "القسم/الفئة",
+        select_department: "اختر القسم",
+        input_type: "نوع الإدخال",
+        numeric_type: "رقمي/نصي (للقيم العادية)",
+        positive_negative_type: "إيجابي/سلبي (لفحوصات الأمصال)",
+        normal_range: "النطاق الطبيعي",
+        
+        // Actions
+        edit_results: "تعديل نتائج الفحص",
+        update: "تحديث النتائج",
+        cancel: "إلغاء",
+        edit: "تعديل",
+        delete: "حذف",
+        print: "طباعة",
+        category_name: "اسم القسم/الفئة",
+        close: "إغلاق",
+        
+        // Messages
+        print_footer: "قانية - الشارع العام - خط مأرب - ت :- 777222655- 733200415 - 735198148 - 776600833",
+        no_patients: "لا يوجد مرضى مسجلين بعد.",
+        no_results: "لم يتم تسجيل نتائج فحوصات بعد.",
+        no_records: "لم يتم العثور على سجلات فحص.",
+        tests_selected: "فحوصات محددة",
+        test_selected: "فحص محدد",
+        
+        // Login
+        login: "تسجيل الدخول",
+        username: "اسم المستخدم",
+        password: "كلمة المرور",
+        login_title: "نظام المختبر الطبي",
+        login_subtitle: "يرجى تسجيل الدخول للمتابعة",
+        login_error: "اسم المستخدم أو كلمة المرور غير صحيحة",
+        logout: "تسجيل الخروج",
+        
+        // Backup/Restore
+        backup_restore: "النسخ الاحتياطي/الاستعادة",
+        export_data: "تصدير البيانات",
+        export_desc: "تنزيل جميع بيانات النظام كملف نسخ احتياطي. يمكنك استخدام هذا الملف لاستعادة النظام لاحقًا.",
+        import_data: "استيراد البيانات",
+        import_desc: "استعادة بيانات النظام من ملف نسخ احتياطي. سيؤدي هذا إلى استبدال جميع البيانات الحالية.",
+        download_backup: "تنزيل النسخة الاحتياطية",
+        drop_files: "أسقط ملف النسخ الاحتياطي هنا أو انقر للتحديد",
+        import_success: "تم استيراد البيانات بنجاح",
+        import_error: "خطأ في استيراد البيانات: ",
+        invalid_file: "ملف النسخ الاحتياطي غير صالح",
+        auto_backup_message: "تم الاحتفاظ بنسخة احتياطية تلقائية",
+        
+        // Print history
+        printed_by: "تمت الطباعة بواسطة",
+        print_date: "تاريخ الطباعة",
+        patient_name: "اسم المريض",
+        print_record: "سجل الطباعة",
+        print_again: "طباعة مرة أخرى"
+      }
+    };
+    
+    // --- Authentication ---
+    const VALID_USERNAME = "admin";
+    const VALID_PASSWORD = "alawmedlab";
+    
+    function isLoggedIn() {
+      return localStorage.getItem('loggedIn') === 'true';
+    }
+    
+    function showLoginScreen() {
+      document.getElementById('loginScreen').style.display = 'flex';
+    }
+    
+    function hideLoginScreen() {
+      document.getElementById('loginScreen').style.display = 'none';
+    }
+    
+    function login(username, password) {
+      if (username === VALID_USERNAME && password === VALID_PASSWORD) {
+        localStorage.setItem('loggedIn', 'true');
+        hideLoginScreen();
+        return true;
+      }
+      return false;
+    }
+    
+    function logout() {
+      localStorage.removeItem('loggedIn');
+      showLoginScreen();
+    }
+    
+    // Login form handling
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+      
+      if (login(username, password)) {
+        document.getElementById('loginError').textContent = '';
+        // Clear username and password fields after successful login
+        document.getElementById('username').value = '';
+        document.getElementById('password').value = '';
+      } else {
+        document.getElementById('loginError').textContent = translations[currentLang].login_error;
+      }
+    });
+    
+    // Logout button handling
+    document.getElementById('logoutBtn').addEventListener('click', function() {
+      logout();
+    });
+    
+    // --- Data Storage Utilities ---
+    function getPatients() {
+      return JSON.parse(localStorage.getItem('patients') || '[]');
+    }
+    
+    function setPatients(arr) {
+      localStorage.setItem('patients', JSON.stringify(arr));
+    }
+    
+    function getTestResults() {
+      // Migrate old data format if needed
+      const oldTests = JSON.parse(localStorage.getItem('tests') || '[]');
+      if (oldTests.length > 0 && !localStorage.getItem('testResults')) {
+        // Convert old format to new format
+        const groupedTests = {};
+        
+        oldTests.forEach(test => {
+          const key = `${test.patientId}_${test.testDate}`;
+          if (!groupedTests[key]) {
+            groupedTests[key] = {
+              id: 'TR' + Date.now() + Math.floor(Math.random()*1000),
+              patientId: test.patientId,
+              testDate: test.testDate,
+              created: test.created,
+              testResults: {}
+            };
+          }
+          
+          groupedTests[key].testResults[test.testType] = {
+            value: test.result,
+            category: "Chemistry", // Default category for old data
+            inputType: "numeric"
+          };
+        });
+        
+        localStorage.setItem('testResults', JSON.stringify(Object.values(groupedTests)));
+      }
+      
+      return JSON.parse(localStorage.getItem('testResults') || '[]');
+    }
+    
+    function setTestResults(arr) {
+      localStorage.setItem('testResults', JSON.stringify(arr));
+    }
+    
+    function getTestDefinitions() {
+      let tests = JSON.parse(localStorage.getItem('testDefinitions') || '[]');
+      
+      // Initialize with default tests if empty
+      if (tests.length === 0) {
+        tests = [...defaultTests];
+        localStorage.setItem('testDefinitions', JSON.stringify(tests));
+      }
+      
+      return tests;
+    }
+    
+    function setTestDefinitions(arr) {
+      localStorage.setItem('testDefinitions', JSON.stringify(arr));
+    }
+    
+    function getCategories() {
+      let categories = JSON.parse(localStorage.getItem('testCategories') || '[]');
+      
+      // Initialize with default categories if empty
+      if (categories.length === 0) {
+        categories = [...defaultCategories];
+        localStorage.setItem('testCategories', JSON.stringify(categories));
+      }
+      
+      return categories;
+    }
+    
+    function setCategories(arr) {
+      localStorage.setItem('testCategories', JSON.stringify(arr));
+    }
+    
+    function getPrintHistory() {
+      return JSON.parse(localStorage.getItem('printHistory') || '[]');
+    }
+    
+    function setPrintHistory(arr) {
+      localStorage.setItem('printHistory', JSON.stringify(arr));
+    }
+    
+    function addPrintRecord(testResultId, patientId) {
+      const printHistory = getPrintHistory();
+      const testResult = getTestResults().find(r => r.id === testResultId);
+      const patient = getPatients().find(p => p.id === patientId);
+      
+      if (testResult && patient) {
+        const printRecord = {
+          id: 'PR' + Date.now() + Math.floor(Math.random()*1000),
+          testResultId: testResultId,
+          patientId: patientId,
+          patientName: patient.name,
+          testDate: testResult.testDate,
+          printDate: new Date().toISOString(),
+          printedBy: "admin" // Default username
+        };
+        
+        printHistory.push(printRecord);
+        setPrintHistory(printHistory);
+      }
+    }
+    
+    // --- Export and Import Data ---
+    function exportAllData() {
+      const data = {
+        patients: getPatients(),
+        testResults: getTestResults(),
+        testDefinitions: getTestDefinitions(),
+        testCategories: getCategories(),
+        printHistory: getPrintHistory(),
+        exportDate: new Date().toISOString(),
+        version: '1.0'
+      };
+      
+      const dataStr = JSON.stringify(data, null, 2);
+      const dataBlob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(dataBlob);
+      
+      const link = document.createElement('a');
+      link.href = url;
+      const dateStr = new Date().toISOString().split('T')[0];
+      link.download = `lab_backup_${dateStr}.json`;
+      link.click();
+      
+      setTimeout(() => {
+        URL.revokeObjectURL(url);
+      }, 100);
+    }
+    
+    function importAllData(jsonData) {
+      try {
+        const data = JSON.parse(jsonData);
+        
+        // Validate the data structure
+        if (!data.patients || !data.testResults || !data.testDefinitions || !data.testCategories) {
+          throw new Error(translations[currentLang].invalid_file);
+        }
+        
+        // Import the data
+        setPatients(data.patients);
+        setTestResults(data.testResults);
+        setTestDefinitions(data.testDefinitions);
+        setCategories(data.testCategories);
+        
+        // Import print history if available
+        if (data.printHistory) {
+          setPrintHistory(data.printHistory);
+        }
+        
+        return true;
+      } catch (error) {
+        console.error('Import error:', error);
+        return error.message;
+      }
+    }
+    
+    // --- Auto Backup ---
+    function autoBackup() {
+      try {
+        // Create auto backup data
+        const data = {
+          patients: getPatients(),
+          testResults: getTestResults(),
+          testDefinitions: getTestDefinitions(),
+          testCategories: getCategories(),
+          printHistory: getPrintHistory(),
+          exportDate: new Date().toISOString(),
+          version: '1.0'
+        };
+        
+        // Store in localStorage
+        localStorage.setItem('autoBackup', JSON.stringify(data));
+        
+        // Show notification
+        const notification = document.getElementById('backupNotification');
+        notification.textContent = translations[currentLang].auto_backup_message;
+        notification.classList.add('show');
+        
+        // Hide notification after 3 seconds
+        setTimeout(() => {
+          notification.classList.remove('show');
+        }, 3000);
+        
+        return true;
+      } catch (error) {
+        console.error('Auto backup error:', error);
+        return false;
+      }
+    }
+    
+    // Set up auto backup every 15 minutes (900,000 ms)
+    let autoBackupInterval = setInterval(autoBackup, 900000);
+    
+    // --- Language Management ---
+    let currentLang = localStorage.getItem('preferredLanguage') || 'en';
+    
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'ar' : 'en';
+      localStorage.setItem('preferredLanguage', currentLang);
+      applyLanguage();
+    }
+    
+    function applyLanguage() {
+      // Set text direction
+      document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      
+      // Update toggle button text
+      document.querySelector('.lang-text').textContent = currentLang === 'en' ? 'العربية' : 'English';
+      
+      // Update login screen
+      document.getElementById('loginTitle').textContent = translations[currentLang].login_title;
+      document.getElementById('loginSubtitle').textContent = translations[currentLang].login_subtitle;
+      document.getElementById('usernameLabel').textContent = translations[currentLang].username;
+      document.getElementById('passwordLabel').textContent = translations[currentLang].password;
+      document.getElementById('loginButton').textContent = translations[currentLang].login;
+      
+      // Update backup notification
+      document.getElementById('backupNotification').textContent = translations[currentLang].auto_backup_message;
+      
+      // Update all translatable elements
+      document.querySelectorAll('[data-key]').forEach(element => {
+        const key = element.getAttribute('data-key');
+        if (translations[currentLang][key]) {
+          // Handle attributes for specific element types
+          if (element.tagName === 'INPUT' && element.type === 'text' && element.placeholder) {
+            element.placeholder = translations[currentLang][key];
+          }
+          // Regular element content
+          else if (!element.hasAttribute('placeholder')) {
+            element.innerHTML = translations[currentLang][key];
+          }
+        }
+      });
+      
+      // Special handling for select options
+      document.querySelectorAll('option[data-key]').forEach(option => {
+        const key = option.getAttribute('data-key');
+        if (translations[currentLang][key]) {
+          option.textContent = translations[currentLang][key];
+        }
+      });
+      
+      // Update page title
+      document.title = translations[currentLang].main_title;
+      
+      // Refresh dynamic content to apply translations
+      renderPatientsList();
+      renderTestsList();
+      renderReports(getTestResults());
+      renderCategories();
+      renderTestDefinitions();
+      renderPrintHistory();
+      
+      // Update selected tests count if visible
+      updateSelectedTestsCount();
+    }
+
+    // --- Navigation Tabs ---
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+        document.getElementById(btn.dataset.tab).classList.add('active');
+        
+        if(btn.dataset.tab === 'register') {
+          renderPatientsList();
+        }
+        else if(btn.dataset.tab === 'tests') { 
+          loadPatientOptions(); 
+          renderTestsList(); 
+          generateTestCategories();
+          updateTestTypesUI();
+        }
+        else if(btn.dataset.tab === 'reports') {
+          renderReports(getTestResults());
+          renderPrintHistory();
+        }
+        else if(btn.dataset.tab === 'test-management') {
+          renderCategories();
+          renderTestDefinitions();
+        }
+      });
+    });
+
+    // --- Report Tabs ---
+    document.querySelectorAll('.tab-link').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const tabId = tab.getAttribute('data-tab');
+        
+        // Update tab links
+        document.querySelectorAll('.tab-link').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        
+        // Update tab content
+        document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        
+        if (tabId === 'print-history-tab') {
+          renderPrintHistory();
+        }
+      });
+    });
+
+    // --- Patient Registration (Single) ---
+    document.getElementById('patientForm').onsubmit = function(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const age = document.getElementById('age').value.trim();
+      const gender = document.getElementById('gender').value;
+      const contact = document.getElementById('contact').value.trim();
+      // Only Name and Gender are required
+      if(!name || !gender) {
+        alert(currentLang === 'en' ? 'Name and Gender are required.' : 'الاسم والجنس مطلوبان.');
+        return;
+      }
+      let ageNum = parseInt(age, 10);
+      if (age && (isNaN(ageNum) || ageNum < 0 || ageNum > 120)) {
+        alert(currentLang === 'en' ? 'Please enter a valid age between 0 and 120.' : 'الرجاء إدخال عمر صالح بين 0 و 120.');
+        return;
+      }
+      let patients = getPatients();
+      const newId = 'P' + (Date.now()) + Math.floor(Math.random()*1000);
+      patients.push({ id: newId, name, age: ageNum || null, gender, contact, registered: new Date().toISOString() });
+      setPatients(patients);
+      this.reset();
+      renderPatientsList();
+      loadPatientOptions();
+      alert(currentLang === 'en' ? 'Patient registered.' : 'تم تسجيل المريض.');
+      
+      // Trigger auto backup after data change
+      autoBackup();
+    };
+
+    // --- Bulk Patient Registration ---
+    document.getElementById('bulkPatientForm').onsubmit = function(e) {
+      e.preventDefault();
+      const ta = document.getElementById('bulkPatients');
+      const feedback = document.getElementById('bulkFeedback');
+      feedback.textContent = '';
+      let lines = ta.value.trim().split('\n').filter(x=>x.trim());
+      if(lines.length === 0) { 
+        feedback.innerHTML = `<span class="error-message">${currentLang === 'en' ? 'No lines entered.' : 'لم يتم إدخال أي بيانات.'}</span>`; 
+        return; 
+      }
+      let patients = getPatients();
+      let count = 0, errors = [];
+      for(let idx=0; idx<lines.length; ++idx) {
+        let line = lines[idx];
+        // Split by comma, but allow for commas in contact if over 4 columns
+        let parts = line.split(',');
+        if(parts.length < 3) { 
+          errors.push(currentLang === 'en' ? `Line ${idx+1}: Not enough fields.` : `السطر ${idx+1}: عدد الحقول غير كافٍ.`); 
+          continue; 
+        }
+        let [name, age, gender, ...contactArr] = parts;
+        let contact = contactArr.join(',').trim();
+        name = name.trim(); gender = gender.trim();
+        age = age ? age.trim() : '';
+        if(!name || !gender) { 
+          errors.push(currentLang === 'en' ? `Line ${idx+1}: Name and Gender are required.` : `السطر ${idx+1}: الاسم والجنس مطلوبان.`); 
+          continue; 
+        }
+        // Only accept Male or Female
+        if(!/^(male|female)$/i.test(gender)) { 
+          errors.push(currentLang === 'en' ? `Line ${idx+1}: Gender must be Male or Female.` : `السطر ${idx+1}: الجنس يجب أن يكون ذكر أو أنثى.`); 
+          continue; 
+        }
+        let ageNum = null;
+        if(age) {
+          ageNum = parseInt(age, 10);
+          if(isNaN(ageNum) || ageNum < 0 || ageNum > 120) {
+            errors.push(currentLang === 'en' ? `Line ${idx+1}: Invalid age.` : `السطر ${idx+1}: العمر غير صالح.`);
+            continue;
+          }
+        }
+        const newId = 'P' + (Date.now()) + Math.floor(Math.random()*1000) + idx;
+        patients.push({ id: newId, name, age: ageNum, gender, contact, registered: new Date().toISOString() });
+        count++;
+      }
+      setPatients(patients);
+      renderPatientsList();
+      loadPatientOptions();
+      ta.value = '';
+      if(count > 0) {
+        feedback.innerHTML = `<span class="success-message">
+          ${currentLang === 'en' ? `${count} patient(s) registered successfully.` : `تم تسجيل ${count} مريض بنجاح.`}
+        </span>`;
+        
+        // Trigger auto backup after data change
+        autoBackup();
+      }
+      if(errors.length > 0) {
+        feedback.innerHTML += `<br><span class="error-message">${errors.join('<br>')}</span>`;
+      }
+    };
+
+    // --- Patient List ---
+    function renderPatientsList() {
+      let patients = getPatients().sort((a, b) => new Date(b.registered) - new Date(a.registered));
+      let html = '';
+      if(patients.length === 0) {
+        html = `<div class="no-data">${translations[currentLang].no_patients}</div>`;
+      }
+      else {
+        html = `<table>
+          <tr>
+            <th>${translations[currentLang].full_name}</th>
+            <th>${translations[currentLang].age}</th>
+            <th>${translations[currentLang].gender}</th>
+            <th>${translations[currentLang].contact}</th>
+          </tr>`;
+        for(let i=0; i<Math.min(8,patients.length); ++i) {
+          let p = patients[i];
+          html += `<tr>
+            <td>${p.name}</td>
+            <td>${typeof p.age === "number" && !isNaN(p.age) ? p.age : '-'}</td>
+            <td>${p.gender}</td>
+            <td>${p.contact||'-'}</td>
+          </tr>`;
+        }
+        html += `</table>`;
+      }
+      document.getElementById('patientsList').innerHTML = html;
+    }
+    renderPatientsList();
+
+    // --- Patient Dropdown in Test Form ---
+    function loadPatientOptions() {
+      let patients = getPatients();
+      let sel = document.getElementById('patientSelect');
+      sel.innerHTML = '';
+      if(patients.length === 0) {
+        sel.innerHTML = `<option value="">${currentLang === 'en' ? 'No patients available' : 'لا يوجد مرضى متاحين'}</option>`;
+      }
+      else {
+        sel.innerHTML = `<option value="">${currentLang === 'en' ? 'Select Patient' : 'اختر المريض'}</option>`;
+        patients.forEach(p => {
+          sel.innerHTML += `<option value="${p.id}">${p.name} (${p.gender}${p.age !== undefined && p.age !== null && !isNaN(p.age) ? ', ' + (currentLang === 'en' ? 'Age ' : 'العمر ') + p.age : ''})</option>`;
+        });
+      }
+    }
+    loadPatientOptions();
+
+    // --- Generate Test Categories and Tests ---
+    function generateTestCategories() {
+      const container = document.getElementById('testCategoriesContainer');
+      container.innerHTML = '';
+      
+      // Get all test definitions and categories
+      const testDefinitions = getTestDefinitions();
+      const categories = getCategories();
+      
+      // Group tests by category
+      const categorizedTests = {};
+      categories.forEach(cat => {
+        categorizedTests[cat] = [];
+      });
+      
+      testDefinitions.forEach(test => {
+        if (categorizedTests[test.category]) {
+          categorizedTests[test.category].push(test);
+        } else {
+          // Handle case where a test has a category that's not in the categories array
+          categorizedTests[test.category] = [test];
+        }
+      });
+      
+      // Create category sections
+      for (const [category, tests] of Object.entries(categorizedTests)) {
+        if (tests.length === 0) continue;
+        
+        const categoryElem = document.createElement('div');
+        categoryElem.className = 'test-category';
+        
+        // Category header with collapse functionality
+        const headerElem = document.createElement('div');
+        headerElem.className = 'category-header';
+        headerElem.innerHTML = `
+          <span>${category}</span>
+          <span class="test-count">${tests.length} ${tests.length !== 1 ? 
+            (currentLang === 'en' ? 'tests' : 'فحوصات') : 
+            (currentLang === 'en' ? 'test' : 'فحص')}</span>
+        `;
+        headerElem.addEventListener('click', function() {
+          const testsElem = this.nextElementSibling;
+          testsElem.classList.toggle('collapsed');
+        });
+        
+        // Tests container
+        const testsElem = document.createElement('div');
+        testsElem.className = 'category-tests';
+        
+        // Add tests to the category
+        tests.forEach(test => {
+          const testElem = document.createElement('div');
+          testElem.className = 'test-type-item';
+          testElem.dataset.testId = test.id;
+          
+          // Create checkbox and label
+          const headerHtml = `
+            <div class="test-type-header">
+              <input type="checkbox" id="check_${test.id}" class="test-checkbox" data-test-id="${test.id}" data-input-type="${test.inputType || 'numeric'}">
+              <label for="check_${test.id}" class="test-label">
+                ${test.name}
+                <span class="normal-range">${currentLang === 'en' ? 'Normal' : 'الطبيعي'}: ${test.normalRange}</span>
+              </label>
+            </div>
+          `;
+          
+          // Create input field based on input type
+          let inputHtml = '';
+          if (test.inputType === 'positiveNegative') {
+            inputHtml = `
+              <div class="test-result-radio" id="result_${test.id}">
+                <div class="radio-option">
+                  <input type="radio" id="result_${test.id}_negative" name="result_${test.id}" value="Negative" checked>
+                  <label for="result_${test.id}_negative">${currentLang === 'en' ? 'Negative' : 'سلبي'}</label>
+                </div>
+                <div class="radio-option">
+                  <input type="radio" id="result_${test.id}_positive" name="result_${test.id}" value="Positive">
+                  <label for="result_${test.id}_positive">${currentLang === 'en' ? 'Positive' : 'إيجابي'}</label>
+                </div>
+              </div>
+            `;
+          } else {
+            inputHtml = `
+              <input type="text" class="test-result-input" id="result_${test.id}" 
+                    placeholder="${currentLang === 'en' ? 'Enter result for ' : 'أدخل نتيجة '}${test.name}" maxlength="200">
+            `;
+          }
+          
+          testElem.innerHTML = headerHtml + inputHtml;
+          testsElem.appendChild(testElem);
+          
+          // Add event listener to checkbox
+          const checkbox = testElem.querySelector('.test-checkbox');
+          
+          checkbox.addEventListener('change', function() {
+            const inputType = this.dataset.inputType;
+            let resultInput;
+            
+            if (inputType === 'positiveNegative') {
+              resultInput = testElem.querySelector('.test-result-radio');
+            } else {
+              resultInput = testElem.querySelector('.test-result-input');
+            }
+            
+            if (this.checked) {
+              resultInput.classList.add('visible');
+              testElem.classList.add('selected');
+            } else {
+              resultInput.classList.remove('visible');
+              testElem.classList.remove('selected');
+              
+              // Reset text input if applicable
+              if (inputType !== 'positiveNegative') {
+                resultInput.value = '';
+              }
+            }
+            
+            updateSelectedTestsCount();
+          });
+        });
+        
+        categoryElem.appendChild(headerElem);
+        categoryElem.appendChild(testsElem);
+        container.appendChild(categoryElem);
+      }
+    }
+    
+    // --- Update Selected Tests Count ---
+    function updateSelectedTestsCount() {
+      const selectedCount = document.querySelectorAll('.test-checkbox:checked').length;
+      document.getElementById('selectedTestsCount').textContent = `${selectedCount} ${selectedCount !== 1 ? 
+        translations[currentLang].tests_selected : 
+        translations[currentLang].test_selected}`;
+    }
+
+    // --- Patient Selection Handler ---
+    document.getElementById('patientSelect').addEventListener('change', function() {
+      updateTestTypesUI();
+    });
+    
+    // --- Update Test Types UI based on selected patient ---
+    function updateTestTypesUI() {
+      const patientSelect = document.getElementById('patientSelect');
+      const testTypesContainer = document.getElementById('testTypesContainer');
+      const selectedPatientName = document.getElementById('selectedPatientName');
+      
+      if (patientSelect.value) {
+        // Show test types if a patient is selected
+        testTypesContainer.style.display = 'block';
+        
+        // Display patient name
+        const selectedOption = patientSelect.options[patientSelect.selectedIndex];
+        selectedPatientName.textContent = selectedOption.text;
+      } else {
+        // Hide test types if no patient is selected
+        testTypesContainer.style.display = 'none';
+      }
+    }
+    
+    // --- Reset Test Form ---
+    function resetTestForm() {
+      // Reset checkboxes
+      document.querySelectorAll('.test-checkbox').forEach(checkbox => {
+        checkbox.checked = false;
+      });
+      
+      // Reset text inputs
+      document.querySelectorAll('.test-result-input').forEach(input => {
+        input.value = '';
+        input.classList.remove('visible');
+      });
+      
+      // Reset radio inputs
+      document.querySelectorAll('.test-result-radio').forEach(radioGroup => {
+        radioGroup.classList.remove('visible');
+        const negativeOption = radioGroup.querySelector('input[value="Negative"]');
+        if (negativeOption) negativeOption.checked = true;
+      });
+      
+      // Reset selection highlighting
+      document.querySelectorAll('.test-type-item').forEach(item => {
+        item.classList.remove('selected');
+      });
+      
+      // Update count
+      updateSelectedTestsCount();
+      
+      // Hide test types container
+      document.getElementById('testTypesContainer').style.display = 'none';
+      
+      // Reset patient selection and date
+      document.getElementById('patientSelect').value = '';
+      document.getElementById('testDate').value = '';
+    }
+    
+    // --- Submit Test Results ---
+    document.getElementById('submitTestsBtn').addEventListener('click', function() {
+      const patientId = document.getElementById('patientSelect').value;
+      const testDate = document.getElementById('testDate').value;
+      
+      if (!patientId || !testDate) {
+        alert(currentLang === 'en' ? 'Please select a patient and test date.' : 'الرجاء اختيار مريض وتاريخ للفحص.');
+        return;
+      }
+      
+      // Collect selected tests and results
+      const testResults = {};
+      let atLeastOneSelected = false;
+      
+      document.querySelectorAll('.test-checkbox:checked').forEach(checkbox => {
+        const testId = checkbox.dataset.testId;
+        const inputType = checkbox.dataset.inputType;
+        const testDefinition = getTestDefinitions().find(t => t.id === testId);
+        
+        if (!testDefinition) return;
+        
+        let result;
+        
+        // Get result based on input type
+        if (inputType === 'positiveNegative') {
+          const radioGroup = document.querySelectorAll(`input[name="result_${testId}"]`);
+          for (const radio of radioGroup) {
+            if (radio.checked) {
+              result = radio.value;
+              break;
+            }
+          }
+        } else {
+          const resultInput = document.getElementById(`result_${testId}`);
+          result = resultInput.value.trim();
+          
+          if (!result) {
+            alert(currentLang === 'en' ? 
+              `Please enter a result for ${testDefinition.name}.` : 
+              `الرجاء إدخال نتيجة لـ ${testDefinition.name}.`);
+            resultInput.focus();
+            return;
+          }
+        }
+        
+        testResults[testDefinition.name] = {
+          value: result,
+          category: testDefinition.category,
+          normalRange: testDefinition.normalRange,
+          inputType: inputType
+        };
+        atLeastOneSelected = true;
+      });
+      
+      if (!atLeastOneSelected) {
+        alert(currentLang === 'en' ? 'Please select at least one test.' : 'الرجاء اختيار فحص واحد على الأقل.');
+        return;
+      }
+      
+      // Check if a test record already exists for this patient on this date
+      let allTestResults = getTestResults();
+      const existingRecordIndex = allTestResults.findIndex(r => 
+        r.patientId === patientId && r.testDate === testDate
+      );
+      
+      if (existingRecordIndex !== -1) {
+        // Update existing record
+        const confirmed = confirm(currentLang === 'en' ? 
+          'Test results already exist for this patient on this date. Do you want to update them?' : 
+          'توجد نتائج فحص لهذا المريض في هذا التاريخ بالفعل. هل تريد تحديثها؟');
+        if (confirmed) {
+          // Merge with existing test results
+          const existingResults = allTestResults[existingRecordIndex].testResults || {};
+          allTestResults[existingRecordIndex].testResults = { ...existingResults, ...testResults };
+          allTestResults[existingRecordIndex].lastUpdated = new Date().toISOString();
+        } else {
+          return;
+        }
+      } else {
+        // Create new test record
+        allTestResults.push({
+          id: 'TR' + Date.now() + Math.floor(Math.random()*1000),
+          patientId,
+          testDate,
+          created: new Date().toISOString(),
+          testResults
+        });
+      }
+      
+      // Save to storage
+      setTestResults(allTestResults);
+      
+      // Update UI
+      renderTestsList();
+      resetTestForm();
+      
+      // Trigger auto backup after data change
+      autoBackup();
+      
+      alert(currentLang === 'en' ? 'Test results saved successfully.' : 'تم حفظ نتائج الفحص بنجاح.');
+    });
+
+    // --- Render Test Results List ---
+    function renderTestsList() {
+      const testResults = getTestResults().sort((a, b) => new Date(b.created) - new Date(a.created));
+      const patients = getPatients().reduce((acc, p) => (acc[p.id]=p, acc), {});
+      
+      let html = '';
+      if (testResults.length === 0) {
+        html = `<div class="no-data">${translations[currentLang].no_results}</div>`;
+      } else {
+        html = '<table>';
+        html += `<tr>
+          <th>${currentLang === 'en' ? 'Patient' : 'المريض'}</th>
+          <th>${currentLang === 'en' ? 'Date' : 'التاريخ'}</th>
+          <th>${currentLang === 'en' ? 'Test Results' : 'نتائج الفحص'}</th>
+          <th>${currentLang === 'en' ? 'Actions' : 'الإجراءات'}</th>
+        </tr>`;
+        
+        for (let i = 0; i < Math.min(10, testResults.length); i++) {
+          const record = testResults[i];
+          const patient = patients[record.patientId];
+          
+          // Group test results by category
+          const resultsByCategory = {};
+          for (const [testName, testData] of Object.entries(record.testResults || {})) {
+            const category = testData.category || "Other";
+            if (!resultsByCategory[category]) {
+              resultsByCategory[category] = [];
+            }
+            resultsByCategory[category].push({ testName, ...testData });
+          }
+          
+          // Build results HTML
+          let resultHtml = '<table class="test-results-table">';
+          
+          // Add results by category
+          for (const [category, tests] of Object.entries(resultsByCategory)) {
+            resultHtml += `<tr><td colspan="3" class="result-category">${category}</td></tr>`;
+            
+            tests.forEach(test => {
+              const normalRange = test.normalRange ? 
+                `<small>(${currentLang === 'en' ? 'Normal' : 'الطبيعي'}: ${test.normalRange})</small>` : '';
+              
+              // Format value based on input type
+              let valueDisplay = test.value;
+              if (test.inputType === 'positiveNegative') {
+                if (test.value === 'Positive') {
+                  valueDisplay = `<span class="result-positive">${currentLang === 'en' ? 'Positive' : 'إيجابي'}</span>`;
+                } else {
+                  valueDisplay = `<span class="result-negative">${currentLang === 'en' ? 'Negative' : 'سلبي'}</span>`;
+                }
+              }
+              
+              resultHtml += `
+                <tr>
+                  <td style="width:40%;">${test.testName}</td>
+                  <td style="width:40%;">${valueDisplay}</td>
+                  <td style="width:20%;">${normalRange}</td>
+                </tr>
+              `;
+            });
+          }
+          
+          resultHtml += '</table>';
+          
+          html += `
+            <tr>
+              <td>
+                ${patient ? patient.name : currentLang === 'en' ? '[Deleted]' : '[محذوف]'}<br>
+                <small style="color:#777">
+                  ${patient ? 
+                    `${patient.gender}${typeof patient.age === "number" && !isNaN(patient.age) ? 
+                      (currentLang === 'en' ? ', Age ' : '، العمر ') + patient.age : ''}` 
+                    : ''}
+                </small>
+              </td>
+              <td>${record.testDate}</td>
+              <td>${resultHtml}</td>
+              <td class="actions">
+                <button onclick="printReport('${record.id}')">${translations[currentLang].print}</button>
+                <button onclick="openEditModal('${record.id}')">${translations[currentLang].edit}</button>
+                <button onclick="deleteTestRecord('${record.id}')" class="delete-btn">${translations[currentLang].delete}</button>
+              </td>
+            </tr>
+          `;
+        }
+        
+        html += '</table>';
+      }
+      
+      document.getElementById('testsList').innerHTML = html;
+    }
+    renderTestsList();
+
+    // --- Render Reports ---
+    function renderReports(testResults) {
+      const patients = getPatients().reduce((acc, p) => (acc[p.id]=p, acc), {});
+      
+      let html = '';
+      if (testResults.length === 0) {
+        html = `<div class="no-data">${translations[currentLang].no_records}</div>`;
+      } else {
+        html = '<table>';
+        html += `<tr>
+          <th>${currentLang === 'en' ? 'Patient' : 'المريض'}</th>
+          <th>${currentLang === 'en' ? 'Date' : 'التاريخ'}</th>
+          <th>${currentLang === 'en' ? 'Test Results' : 'نتائج الفحص'}</th>
+          <th>${currentLang === 'en' ? 'Actions' : 'الإجراءات'}</th>
+        </tr>`;
+        
+        testResults.sort((a, b) => new Date(b.created) - new Date(a.created)).forEach(record => {
+          const patient = patients[record.patientId];
+          
+          // Group test results by category
+          const resultsByCategory = {};
+          for (const [testName, testData] of Object.entries(record.testResults || {})) {
+            const category = testData.category || "Other";
+            if (!resultsByCategory[category]) {
+              resultsByCategory[category] = [];
+            }
+            resultsByCategory[category].push({ testName, ...testData });
+          }
+          
+          // Build results HTML
+          let resultHtml = '<table class="test-results-table">';
+          
+          // Add results by category
+          for (const [category, tests] of Object.entries(resultsByCategory)) {
+            resultHtml += `<tr><td colspan="3" class="result-category">${category}</td></tr>`;
+            
+            tests.forEach(test => {
+              const normalRange = test.normalRange ? 
+                `<small>(${currentLang === 'en' ? 'Normal' : 'الطبيعي'}: ${test.normalRange})</small>` : '';
+              
+              // Format value based on input type
+              let valueDisplay = test.value;
+              if (test.inputType === 'positiveNegative') {
+                if (test.value === 'Positive') {
+                  valueDisplay = `<span class="result-positive">${currentLang === 'en' ? 'Positive' : 'إيجابي'}</span>`;
+                } else {
+                  valueDisplay = `<span class="result-negative">${currentLang === 'en' ? 'Negative' : 'سلبي'}</span>`;
+                }
+              }
+              
+              resultHtml += `
+                <tr>
+                  <td style="width:40%;">${test.testName}</td>
+                  <td style="width:40%;">${valueDisplay}</td>
+                  <td style="width:20%;">${normalRange}</td>
+                </tr>
+              `;
+            });
+          }
+          
+          resultHtml += '</table>';
+          
+          html += `
+            <tr>
+              <td>
+                ${patient ? patient.name : currentLang === 'en' ? '[Deleted]' : '[محذوف]'}<br>
+                <small style="color:#777">
+                  ${patient ? 
+                    `${patient.gender}${typeof patient.age === "number" && !isNaN(patient.age) ? 
+                      (currentLang === 'en' ? ', Age ' : '، العمر ') + patient.age : ''}` 
+                    : ''}
+                </small>
+              </td>
+              <td>${record.testDate}</td>
+              <td>${resultHtml}</td>
+              <td class="actions">
+                <button onclick="printReport('${record.id}')">${translations[currentLang].print}</button>
+                <button onclick="openEditModal('${record.id}')">${translations[currentLang].edit}</button>
+                <button onclick="deleteTestRecord('${record.id}')" class="delete-btn">${translations[currentLang].delete}</button>
+              </td>
+            </tr>
+          `;
+        });
+        
+        html += '</table>';
+      }
+      
+      document.getElementById('searchResults').innerHTML = html;
+    }
+    renderReports(getTestResults());
+    
+    // --- Render Print History ---
+    function renderPrintHistory() {
+      const printHistory = getPrintHistory().sort((a, b) => new Date(b.printDate) - new Date(a.printDate));
+      const container = document.getElementById('printHistoryList');
+      
+      if (printHistory.length === 0) {
+        container.innerHTML = `<div class="no-data">${translations[currentLang].no_print_history}</div>`;
+        return;
+      }
+      
+      let html = `
+        <table class="print-history-table">
+          <tr>
+            <th>${translations[currentLang].patient_name}</th>
+            <th>${translations[currentLang].test_date}</th>
+            <th>${translations[currentLang].print_date}</th>
+            <th>${translations[currentLang].printed_by}</th>
+            <th>${currentLang === 'en' ? 'Actions' : 'الإجراءات'}</th>
+          </tr>
+      `;
+      
+      printHistory.forEach(record => {
+        const printDate = new Date(record.printDate).toLocaleString();
+        
+        html += `
+          <tr>
+            <td>${record.patientName}</td>
+            <td>${record.testDate}</td>
+            <td>${printDate}</td>
+            <td>${record.printedBy}</td>
+            <td>
+              <button onclick="printReport('${record.testResultId}')">${translations[currentLang].print_again}</button>
+            </td>
+          </tr>
+        `;
+      });
+      
+      html += '</table>';
+      container.innerHTML = html;
+    }
+
+    // --- Search Reports ---
+    window.searchReports = function() {
+      const query = document.getElementById('searchQuery').value.trim().toLowerCase();
+      const testResults = getTestResults();
+      const patients = getPatients();
+      
+      if (!query) {
+        return renderReports(testResults);
+      }
+      
+      const patientMap = patients.reduce((acc, p) => (acc[p.id]=p, acc), {});
+      
+      const filteredResults = testResults.filter(record => {
+        const patient = patientMap[record.patientId];
+        
+        // Check patient information
+        if (patient && (
+          patient.name.toLowerCase().includes(query) ||
+          (patient.contact && patient.contact.toLowerCase().includes(query)) ||
+          (patient.gender && patient.gender.toLowerCase().includes(query)) ||
+          (typeof patient.age === "number" && patient.age.toString().includes(query))
+        )) {
+          return true;
+        }
+        
+        // Check test date
+        if (record.testDate.toLowerCase().includes(query)) {
+          return true;
+        }
+        
+        // Check test types, results, and categories
+        for (const [testName, testData] of Object.entries(record.testResults || {})) {
+          if (
+            testName.toLowerCase().includes(query) ||
+            testData.value.toLowerCase().includes(query) ||
+            (testData.category && testData.category.toLowerCase().includes(query))
+          ) {
+            return true;
+          }
+        }
+        
+        return false;
+      });
+      
+      renderReports(filteredResults);
+    };
+
+    // --- Reset Search ---
+    window.resetSearch = function() {
+      document.getElementById('searchQuery').value = '';
+      renderReports(getTestResults());
+    };
+
+    // --- Edit Test Modal ---
+    window.openEditModal = function(recordId) {
+      const testRecord = getTestResults().find(r => r.id === recordId);
+      if (!testRecord) {
+        return alert(currentLang === 'en' ? 'Test record not found!' : 'لم يتم العثور على سجل الفحص!');
+      }
+      
+      // Fill form fields
+      document.getElementById('editTestId').value = recordId;
+      document.getElementById('editTestDate').value = testRecord.testDate;
+      
+      // Get all available test definitions
+      const testDefinitions = getTestDefinitions();
+      
+      // Get current test results
+      const existingResults = testRecord.testResults || {};
+      
+      // Get categories
+      const categories = getCategories();
+      
+      // Group test definitions by category
+      const definitionsByCategory = {};
+      categories.forEach(cat => {
+        definitionsByCategory[cat] = testDefinitions.filter(t => t.category === cat);
+      });
+      
+      // Build edit form with categories
+      let categoriesHtml = '';
+      
+      for (const [category, tests] of Object.entries(definitionsByCategory)) {
+        if (tests.length === 0) continue;
+        
+        categoriesHtml += `
+          <div class="test-edit-category">
+            <h3 class="test-edit-category-title">${category}</h3>
+            <div class="test-edit-fields">
+        `;
+        
+        tests.forEach(test => {
+          // Check if this test has a result in the record
+          const existingResult = Object.entries(existingResults)
+            .find(([name, data]) => name === test.name);
+          
+          const resultValue = existingResult ? existingResult[1].value : '';
+          const isPositiveNegative = test.inputType === 'positiveNegative';
+          
+          categoriesHtml += `
+            <div style="margin-bottom: 0.8rem;">
+              <label for="edit_${test.id}">
+                ${test.name}
+                <span style="font-weight:normal; color:#667788; font-size:0.9em;">
+                  (${currentLang === 'en' ? 'Normal' : 'الطبيعي'}: ${test.normalRange})
+                </span>
+              </label>
+          `;
+          
+          if (isPositiveNegative) {
+            const isPositive = resultValue === 'Positive';
+            categoriesHtml += `
+              <div style="margin-top: 0.5rem;">
+                <div class="radio-option">
+                  <input type="radio" id="edit_${test.id}_negative" name="edit_${test.id}" 
+                        value="Negative" ${!isPositive ? 'checked' : ''}
+                        data-test-id="${test.id}" 
+                        data-test-name="${test.name}"
+                        data-test-category="${test.category}"
+                        data-test-range="${test.normalRange}"
+                        data-input-type="${test.inputType}">
+                  <label for="edit_${test.id}_negative">${currentLang === 'en' ? 'Negative' : 'سلبي'}</label>
+                </div>
+                <div class="radio-option">
+                  <input type="radio" id="edit_${test.id}_positive" name="edit_${test.id}" 
+                        value="Positive" ${isPositive ? 'checked' : ''}
+                        data-test-id="${test.id}" 
+                        data-test-name="${test.name}"
+                        data-test-category="${test.category}"
+                        data-test-range="${test.normalRange}"
+                        data-input-type="${test.inputType}">
+                  <label for="edit_${test.id}_positive">${currentLang === 'en' ? 'Positive' : 'إيجابي'}</label>
+                </div>
+                <div style="margin-top: 0.3rem; font-size: 0.9em; color: #667788;">
+                  <label>
+                    <input type="checkbox" class="include-test" 
+                          data-test-id="${test.id}" 
+                          data-input-type="${test.inputType}" 
+                          ${resultValue ? 'checked' : ''}>
+                    ${currentLang === 'en' ? 'Include this test' : 'تضمين هذا الفحص'}
+                  </label>
+                </div>
+              </div>
+            `;
+          } else {
+            categoriesHtml += `
+              <input type="text" id="edit_${test.id}" 
+                    data-test-id="${test.id}" 
+                    data-test-name="${test.name}"
+                    data-test-category="${test.category}"
+                    data-test-range="${test.normalRange}"
+                    data-input-type="${test.inputType}"
+                    placeholder="${currentLang === 'en' ? 'Enter result for ' : 'أدخل نتيجة ل'}${test.name}" 
+                    value="${resultValue}" 
+                    maxlength="200">
+              <div style="margin-top: 0.3rem; font-size: 0.9em; color: #667788;">
+                <label>
+                  <input type="checkbox" class="include-test" 
+                        data-test-id="${test.id}"
+                        data-input-type="${test.inputType}" 
+                        ${resultValue ? 'checked' : ''}>
+                  ${currentLang === 'en' ? 'Include this test' : 'تضمين هذا الفحص'}
+                </label>
+              </div>
+            `;
+          }
+          
+          categoriesHtml += `</div>`;
+        });
+        
+        categoriesHtml += `
+            </div>
+          </div>
+        `;
+      }
+      
+      document.getElementById('editTestCategories').innerHTML = categoriesHtml;
+      
+      // Show modal
+      document.getElementById('editTestModal').style.display = 'flex';
+    };
+    
+    // --- Close Edit Modal ---
+    window.closeEditModal = function() {
+      document.getElementById('editTestModal').style.display = 'none';
+    };
+    
+    // --- Save Edited Test ---
+    document.getElementById('editTestForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const recordId = document.getElementById('editTestId').value;
+      const testDate = document.getElementById('editTestDate').value;
+      
+      if (!testDate) {
+        return alert(currentLang === 'en' ? 'Test date is required.' : 'تاريخ الفحص مطلوب.');
+      }
+      
+      // Collect all test results
+      const updatedTestResults = {};
+      let atLeastOneResult = false;
+      
+      // Process numeric/text inputs
+      document.querySelectorAll('#editTestCategories input[type="text"]').forEach(input => {
+        const checkboxSelector = `.include-test[data-test-id="${input.dataset.testId}"]`;
+        const includeCheckbox = document.querySelector(checkboxSelector);
+        
+        if (includeCheckbox && includeCheckbox.checked) {
+          const value = input.value.trim();
+          
+          if (!value) {
+            alert(currentLang === 'en' ? 
+              `Please enter a result for ${input.dataset.testName} or uncheck it.` : 
+              `الرجاء إدخال نتيجة لـ ${input.dataset.testName} أو إلغاء تحديده.`);
+            input.focus();
+            return;
+          }
+          
+          const testName = input.dataset.testName;
+          const category = input.dataset.testCategory;
+          const normalRange = input.dataset.testRange;
+          const inputType = input.dataset.inputType;
+          
+          updatedTestResults[testName] = {
+            value: value,
+            category: category,
+            normalRange: normalRange,
+            inputType: inputType
+          };
+          
+          atLeastOneResult = true;
+        }
+      });
+      
+      // Process positive/negative radio inputs
+      document.querySelectorAll('#editTestCategories input[type="radio"]:checked').forEach(radio => {
+        const testId = radio.dataset.testId;
+        const checkboxSelector = `.include-test[data-test-id="${testId}"]`;
+        const includeCheckbox = document.querySelector(checkboxSelector);
+        
+        if (includeCheckbox && includeCheckbox.checked) {
+          const testName = radio.dataset.testName;
+          const category = radio.dataset.testCategory;
+          const normalRange = radio.dataset.testRange;
+          const inputType = radio.dataset.inputType;
+          
+          updatedTestResults[testName] = {
+            value: radio.value,
+            category: category,
+            normalRange: normalRange,
+            inputType: inputType
+          };
+          
+          atLeastOneResult = true;
+        }
+      });
+      
+      if (!atLeastOneResult) {
+        return alert(currentLang === 'en' ? 'At least one test result is required.' : 'يجب إدخال نتيجة فحص واحدة على الأقل.');
+      }
+      
+      // Get and update record
+      const testResults = getTestResults();
+      const recordIndex = testResults.findIndex(r => r.id === recordId);
+      
+      if (recordIndex === -1) {
+        return alert(currentLang === 'en' ? 'Test record not found!' : 'لم يتم العثور على سجل الفحص!');
+      }
+      
+      // Update the record
+      testResults[recordIndex].testDate = testDate;
+      testResults[recordIndex].testResults = updatedTestResults;
+      testResults[recordIndex].lastUpdated = new Date().toISOString();
+      
+      // Save updated records
+      setTestResults(testResults);
+      
+      // Update UI
+      renderTestsList();
+      renderReports(testResults);
+      
+      // Trigger auto backup after data change
+      autoBackup();
+      
+      // Close modal
+      closeEditModal();
+      
+      alert(currentLang === 'en' ? 'Test results updated successfully.' : 'تم تحديث نتائج الفحص بنجاح.');
+    });
+
+    // --- Delete Test Record ---
+    window.deleteTestRecord = function(recordId) {
+      if (!confirm(currentLang === 'en' ? 
+        'Are you sure you want to delete this test record? This cannot be undone.' : 
+        'هل أنت متأكد من رغبتك في حذف سجل الفحص هذا؟ لا يمكن التراجع عن هذا الإجراء.')) {
+        return;
+      }
+      
+      const testResults = getTestResults();
+      const updatedResults = testResults.filter(r => r.id !== recordId);
+      
+      if (updatedResults.length !== testResults.length) {
+        setTestResults(updatedResults);
+        renderTestsList();
+        renderReports(updatedResults);
+        
+        // Trigger auto backup after data change
+        autoBackup();
+        
+        alert(currentLang === 'en' ? 'Test record deleted successfully.' : 'تم حذف سجل الفحص بنجاح.');
+      } else {
+        alert(currentLang === 'en' ? 'Test record not found!' : 'لم يتم العثور على سجل الفحص!');
+      }
+    };
+
+    // --- Print Report ---
+    window.printReport = function(recordId) {
+      const testRecord = getTestResults().find(r => r.id === recordId);
+      if (!testRecord) {
+        return alert(currentLang === 'en' ? 'Test record not found!' : 'لم يتم العثور على سجل الفحص!');
+      }
+      
+      const patient = getPatients().find(p => p.id === testRecord.patientId);
+      
+      // Group test results by category
+      const resultsByCategory = {};
+      for (const [testName, testData] of Object.entries(testRecord.testResults || {})) {
+        const category = testData.category || "Other";
+        if (!resultsByCategory[category]) {
+          resultsByCategory[category] = [];
+        }
+        resultsByCategory[category].push({ testName, ...testData });
+      }
+      
+      // Build results HTML
+      let resultsHtml = '';
+      
+      for (const [category, tests] of Object.entries(resultsByCategory)) {
+        resultsHtml += `
+          <div class="print-test-category">
+            <h3>${category}</h3>
+            <table style="width: 100%; border-collapse: collapse;">
+              <tr>
+                <th style="text-align: ${currentLang === 'en' ? 'left' : 'right'}; padding: 6px 10px; background-color: #ffebee; color: #c62828; border-bottom: 2px solid #c62828; width: 40%;">
+                  ${currentLang === 'en' ? 'Test' : 'الفحص'}
+                </th>
+                <th style="text-align: ${currentLang === 'en' ? 'left' : 'right'}; padding: 6px 10px; background-color: #ffebee; color: #c62828; border-bottom: 2px solid #c62828; width: 30%;">
+                  ${currentLang === 'en' ? 'Result' : 'النتيجة'}
+                </th>
+                <th style="text-align: ${currentLang === 'en' ? 'left' : 'right'}; padding: 6px 10px; background-color: #ffebee; color: #c62828; border-bottom: 2px solid #c62828; width: 30%;">
+                  ${currentLang === 'en' ? 'Normal Range' : 'النطاق الطبيعي'}
+                </th>
+              </tr>
+        `;
+        
+        tests.forEach(test => {
+          // Format value based on input type
+          let valueDisplay = test.value;
+          let rowColor = '';
+          
+          if (test.inputType === 'positiveNegative') {
+            if (test.value === 'Positive') {
+              valueDisplay = `<span class="print-test-positive" style="color: #c62828; font-weight: bold;">${currentLang === 'en' ? 'Positive' : 'إيجابي'}</span>`;
+              rowColor = 'background-color: #ffebee;';
+            } else {
+              valueDisplay = `<span class="print-test-negative" style="color: #2e7d32; font-weight: bold;">${currentLang === 'en' ? 'Negative' : 'سلبي'}</span>`;
+            }
+          }
+          
+          resultsHtml += `
+            <tr style="${rowColor}">
+              <td style="padding: 4px 6px; border-bottom: 1px solid #e0e7f0; font-weight: bold;">${test.testName}</td>
+              <td style="padding: 4px 6px; border-bottom: 1px solid #e0e7f0;">${valueDisplay}</td>
+              <td style="padding: 4px 6px; border-bottom: 1px solid #e0e7f0; color: #667788;">${test.normalRange || '-'}</td>
+            </tr>
+          `;
+        });
+        
+        resultsHtml += `
+            </table>
+          </div>
+        `;
+      }
+      
+      // Create print content with header and footer
+      const html = `
+        <div class="print-report-container">
+          <div class="print-content">
+            <div class="print-header">
+              <img src="alawhead.png" alt="Lab Header">
+            </div>
+            
+            <div class="print-test-header">
+              <h2 style="margin: 0; font-size: 1.8em; font-weight: bold;">${currentLang === 'en' ? 'Medical Laboratory Report' : 'تقرير المختبر الطبي'}</h2>
+            </div>
+            
+            <div class="print-patient-info" style="direction: ${currentLang === 'en' ? 'ltr' : 'rtl'}; text-align: ${currentLang === 'en' ? 'left' : 'right'};">
+              <div style="display: flex; justify-content: space-between; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 200px;">
+                  <p><strong style="color: #c62828;">${currentLang === 'en' ? 'Patient Name' : 'اسم المريض'}:</strong> ${patient ? patient.name : currentLang === 'en' ? '[Deleted]' : '[محذوف]'}</p>
+                  <p><strong style="color: #c62828;">${currentLang === 'en' ? 'Age' : 'العمر'}:</strong> ${patient && typeof patient.age === "number" && !isNaN(patient.age) ? patient.age : '-'}</p>
+                </div>
+                <div style="flex: 1; min-width: 200px;">
+                  <p><strong style="color: #c62828;">${currentLang === 'en' ? 'Sex' : 'الجنس'}:</strong> ${patient ? patient.gender : '-'}</p>
+                  <p><strong style="color: #c62828;">${currentLang === 'en' ? 'Test Date' : 'تاريخ الفحص'}:</strong> ${testRecord.testDate}</p>
+                </div>
+              </div>
+              <p><strong style="color: #c62828;">${currentLang === 'en' ? 'Contact' : 'رقم الاتصال'}:</strong> ${patient ? patient.contact || '-' : '-'}</p>
+            </div>
+            
+            <div>
+              ${resultsHtml}
+            </div>
+            
+            <div class="print-generated">
+              <span style="font-size:0.95em; color:#666;">
+                ${currentLang === 'en' ? 'Report generated' : 'تم إنشاء التقرير'}: ${new Date().toLocaleString()}
+              </span>
+            </div>
+          </div>
+          
+          <div class="print-footer">
+            ${translations[currentLang].print_footer}
+          </div>
+        </div>
+      `;
+      
+      // Set print content and trigger print
+      const printArea = document.getElementById('printArea');
+      printArea.innerHTML = html;
+      printArea.classList.remove('hide-print');
+      
+      // Add print record
+      if (patient) {
+        addPrintRecord(testRecord.id, patient.id);
+      }
+      
+      // Trigger print
+      window.print();
+      
+      // Update print history list if visible
+      if (document.getElementById('print-history-tab').classList.contains('active')) {
+        renderPrintHistory();
+      }
+      
+      setTimeout(() => printArea.classList.add('hide-print'), 500);
+    };
+    
+    // --- Category Management ---
+    
+    // Render Categories
+    function renderCategories() {
+      const categories = getCategories();
+      const container = document.getElementById('categoriesList');
+      
+      let html = `<h3>${currentLang === 'en' ? 'Test Categories' : 'أقسام الفحوصات'}</h3>`;
+      
+      if (categories.length === 0) {
+        html += `<div class="no-data">${currentLang === 'en' ? 'No categories defined yet.' : 'لم يتم تحديد أي أقسام بعد.'}</div>`;
+      } else {
+        html += '<div class="categories-list">';
+        
+        categories.forEach(category => {
+          html += `
+            <div class="category-card">
+              <span class="category-name">${category}</span>
+              <div class="actions">
+                <button onclick="deleteCategory('${category}')" class="delete-btn">${translations[currentLang].delete}</button>
+              </div>
+            </div>
+          `;
+        });
+        
+        html += '</div>';
+      }
+      
+      container.innerHTML = html;
+      
+      // Update category dropdowns
+      updateCategoryDropdowns();
+    }
+    
+    // Update Category Dropdowns
+    function updateCategoryDropdowns() {
+      const categories = getCategories();
+      const dropdown = document.getElementById('newTestCategory');
+      
+      // Clear current options, leaving the placeholder
+      while (dropdown.options.length > 1) {
+        dropdown.remove(1);
+      }
+      
+      // Add categories
+      categories.forEach(category => {
+        const option = document.createElement('option');
+        option.value = category;
+        option.textContent = category;
+        dropdown.appendChild(option);
+      });
+    }
+    
+    // Delete Category
+    window.deleteCategory = function(category) {
+      // Get all tests with this category
+      const tests = getTestDefinitions().filter(t => t.category === category);
+      
+      if (tests.length > 0) {
+        return alert(currentLang === 'en' ? 
+          `Cannot delete category "${category}" because it contains ${tests.length} test(s). Please delete or move these tests first.` : 
+          `لا يمكن حذف القسم "${category}" لأنه يحتوي على ${tests.length} فحص. الرجاء حذف أو نقل هذه الفحوصات أولاً.`);
+      }
+      
+      if (!confirm(currentLang === 'en' ? 
+        `Are you sure you want to delete the category "${category}"?` : 
+        `هل أنت متأكد من رغبتك في حذف القسم "${category}"؟`)) {
+        return;
+      }
+      
+      const categories = getCategories();
+      const updatedCategories = categories.filter(c => c !== category);
+      
+      setCategories(updatedCategories);
+      renderCategories();
+      renderTestDefinitions();
+      
+      // Trigger auto backup after data change
+      autoBackup();
+    };
+    
+    // Add Category Modal
+    window.openAddCategoryModal = function() {
+      document.getElementById('newCategoryName').value = '';
+      document.getElementById('addCategoryModal').style.display = 'flex';
+    };
+    
+    window.closeAddCategoryModal = function() {
+      document.getElementById('addCategoryModal').style.display = 'none';
+    };
+    
+    // Add New Category
+    document.getElementById('addCategoryForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const categoryName = document.getElementById('newCategoryName').value.trim();
+      
+      if (!categoryName) {
+        return alert(currentLang === 'en' ? 'Category name is required.' : 'اسم القسم مطلوب.');
+      }
+      
+      // Check if category already exists
+      const categories = getCategories();
+      if (categories.includes(categoryName)) {
+        return alert(currentLang === 'en' ? 'A category with this name already exists.' : 'يوجد قسم بهذا الاسم بالفعل.');
+      }
+      
+      // Add new category
+      categories.push(categoryName);
+      setCategories(categories);
+      
+      // Update UI
+      renderCategories();
+      closeAddCategoryModal();
+      
+      // Trigger auto backup after data change
+      autoBackup();
+      
+      alert(currentLang === 'en' ? 'New category added successfully.' : 'تمت إضافة القسم الجديد بنجاح.');
+    });
+    
+    // --- Test Management ---
+    
+    // Render Test Definitions
+    function renderTestDefinitions() {
+      const testDefinitions = getTestDefinitions();
+      const categories = getCategories();
+      
+      // Group by category
+      const groupedTests = {};
+      categories.forEach(cat => {
+        groupedTests[cat] = testDefinitions.filter(t => t.category === cat);
+      });
+      
+      let html = `<h3>${currentLang === 'en' ? 'Test Definitions' : 'تعريفات الفحوصات'}</h3>`;
+      
+      for (const [category, tests] of Object.entries(groupedTests)) {
+        if (tests.length === 0) continue;
+        
+        html += `
+          <div class="test-category" style="margin-bottom: 1.5rem;">
+            <div class="category-header">
+              ${category}
+            </div>
+            <div class="category-tests">
+              <table>
+                <tr>
+                  <th style="width: 30%;">${currentLang === 'en' ? 'Test Name' : 'اسم الفحص'}</th>
+                  <th style="width: 15%;">${currentLang === 'en' ? 'Input Type' : 'نوع الإدخال'}</th>
+                  <th style="width: 35%;">${currentLang === 'en' ? 'Normal Range' : 'النطاق الطبيعي'}</th>
+                  <th style="width: 20%;">${currentLang === 'en' ? 'Actions' : 'الإجراءات'}</th>
+                </tr>
+        `;
+        
+        tests.forEach(test => {
+          const inputTypeDisplay = test.inputType === 'positiveNegative' ? 
+            (currentLang === 'en' ? 'Positive/Negative' : 'إيجابي/سلبي') : 
+            (currentLang === 'en' ? 'Numeric/Text' : 'رقمي/نصي');
+          
+          html += `
+            <tr>
+              <td>${test.name}</td>
+              <td>${inputTypeDisplay}</td>
+              <td>${test.normalRange}</td>
+              <td class="actions">
+                <button onclick="editTestDefinition('${test.id}')" class="edit-btn">${translations[currentLang].edit}</button>
+                <button onclick="deleteTestDefinition('${test.id}')" class="delete-btn">${translations[currentLang].delete}</button>
+              </td>
+            </tr>
+          `;
+        });
+        
+        html += `
+              </table>
+            </div>
+          </div>
+        `;
+      }
+      
+      if (Object.keys(groupedTests).length === 0) {
+        html += `<div class="no-data">${currentLang === 'en' ? 'No tests defined yet.' : 'لم يتم تحديد أي فحوصات بعد.'}</div>`;
+      }
+      
+      document.getElementById('customTestsList').innerHTML = html;
+    }
+    
+    // Add Test Modal
+    window.openAddTestModal = function() {
+      // Clear form fields
+      document.getElementById('newTestName').value = '';
+      document.getElementById('newTestCategory').value = '';
+      document.getElementById('newTestNormalRange').value = '';
+      document.getElementById('inputTypeNumeric').checked = true;
+      document.getElementById('editTestDefId').value = '';
+      
+      // Update button text
+      document.getElementById('addTestSubmitBtn').textContent = translations[currentLang].add_test;
+      
+      // Show modal
+      document.getElementById('addTestModal').style.display = 'flex';
+    };
+    
+    window.closeAddTestModal = function() {
+      document.getElementById('addTestModal').style.display = 'none';
+    };
+    
+    // Edit Test Definition
+    window.editTestDefinition = function(testId) {
+      const test = getTestDefinitions().find(t => t.id === testId);
+      if (!test) {
+        return alert(currentLang === 'en' ? 'Test not found!' : 'لم يتم العثور على الفحص!');
+      }
+      
+      // Fill form fields
+      document.getElementById('newTestName').value = test.name;
+      document.getElementById('newTestCategory').value = test.category;
+      document.getElementById('newTestNormalRange').value = test.normalRange;
+      document.getElementById('editTestDefId').value = test.id;
+      
+      // Set input type radio button
+      if (test.inputType === 'positiveNegative') {
+        document.getElementById('inputTypePositiveNegative').checked = true;
+      } else {
+        document.getElementById('inputTypeNumeric').checked = true;
+      }
+      
+      // Update button text
+      document.getElementById('addTestSubmitBtn').textContent = translations[currentLang].update;
+      
+      // Show modal
+      document.getElementById('addTestModal').style.display = 'flex';
+    };
+    
+    // Add/Edit Test
+    document.getElementById('addTestForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const testName = document.getElementById('newTestName').value.trim();
+      const category = document.getElementById('newTestCategory').value;
+      const normalRange = document.getElementById('newTestNormalRange').value.trim();
+      const inputType = document.querySelector('input[name="inputType"]:checked').value;
+      const testId = document.getElementById('editTestDefId').value;
+      
+      if (!testName || !category || !normalRange) {
+        return alert(currentLang === 'en' ? 'All fields are required.' : 'جميع الحقول مطلوبة.');
+      }
+      
+      const testDefinitions = getTestDefinitions();
+      
+      // Check if we're editing or adding
+      if (testId) {
+        // Editing existing test
+        const testIndex = testDefinitions.findIndex(t => t.id === testId);
+        
+        if (testIndex === -1) {
+          return alert(currentLang === 'en' ? 'Test not found!' : 'لم يتم العثور على الفحص!');
+        }
+        
+        // Check if name is unique (except for this test)
+        if (testDefinitions.some(t => t.id !== testId && t.name.toLowerCase() === testName.toLowerCase())) {
+          return alert(currentLang === 'en' ? 
+            'A test with this name already exists. Please use a different name.' : 
+            'يوجد فحص بهذا الاسم بالفعل. الرجاء استخدام اسم مختلف.');
+        }
+        
+        // Update test
+        testDefinitions[testIndex] = {
+          ...testDefinitions[testIndex],
+          name: testName,
+          category: category,
+          normalRange: normalRange,
+          inputType: inputType
+        };
+        
+        setTestDefinitions(testDefinitions);
+        renderTestDefinitions();
+        closeAddTestModal();
+        
+        // Regenerate test categories for test entry
+        generateTestCategories();
+        
+        // Trigger auto backup after data change
+        autoBackup();
+        
+        alert(currentLang === 'en' ? 'Test updated successfully.' : 'تم تحديث الفحص بنجاح.');
+      } else {
+        // Adding new test
+        // Check if test name already exists
+        if (testDefinitions.some(t => t.name.toLowerCase() === testName.toLowerCase())) {
+          return alert(currentLang === 'en' ? 
+            'A test with this name already exists. Please use a different name.' : 
+            'يوجد فحص بهذا الاسم بالفعل. الرجاء استخدام اسم مختلف.');
+        }
+        
+        // Create new test definition
+        const newTest = {
+          id: `T${Date.now()}${Math.floor(Math.random()*1000)}`,
+          name: testName,
+          category: category,
+          normalRange: normalRange,
+          inputType: inputType
+        };
+        
+        // Add to definitions
+        testDefinitions.push(newTest);
+        setTestDefinitions(testDefinitions);
+        
+        // Update UI
+        renderTestDefinitions();
+        closeAddTestModal();
+        
+        // Regenerate test categories for test entry
+        generateTestCategories();
+        
+        // Trigger auto backup after data change
+        autoBackup();
+        
+        alert(currentLang === 'en' ? 'New test added successfully.' : 'تمت إضافة الفحص الجديد بنجاح.');
+      }
+    });
+    
+    // Toggle visibility of normal range field based on input type
+    document.querySelectorAll('input[name="inputType"]').forEach(radio => {
+      radio.addEventListener('change', function() {
+        const normalRangeField = document.getElementById('normalRangeField');
+        const normalRangeInput = document.getElementById('newTestNormalRange');
+        
+        if (this.value === 'positiveNegative') {
+          normalRangeInput.value = 'Negative';
+        }
+      });
+    });
+    
+    // Delete Test Definition
+    window.deleteTestDefinition = function(testId) {
+      if (!confirm(currentLang === 'en' ? 
+        'Are you sure you want to delete this test? This will not affect existing test results.' : 
+        'هل أنت متأكد من رغبتك في حذف هذا الفحص؟ لن يؤثر ذلك على نتائج الفحوصات الموجودة.')) {
+        return;
+      }
+      
+      const testDefinitions = getTestDefinitions();
+      const updatedDefinitions = testDefinitions.filter(t => t.id !== testId);
+      
+      if (updatedDefinitions.length !== testDefinitions.length) {
+        setTestDefinitions(updatedDefinitions);
+        renderTestDefinitions();
+        // Regenerate test categories for test entry
+        generateTestCategories();
+        
+        // Trigger auto backup after data change
+        autoBackup();
+        
+        alert(currentLang === 'en' ? 'Test deleted successfully.' : 'تم حذف الفحص بنجاح.');
+      } else {
+        alert(currentLang === 'en' ? 'Test not found!' : 'لم يتم العثور على الفحص!');
+      }
+    };
+    
+    // --- Backup/Restore ---
+    
+    // Open Backup Modal
+    document.getElementById('backupBtn').addEventListener('click', function() {
+      document.getElementById('backupModal').style.display = 'flex';
+      document.getElementById('importFeedback').innerHTML = '';
+    });
+    
+    // Close Backup Modal
+    window.closeBackupModal = function() {
+      document.getElementById('backupModal').style.display = 'none';
+    };
+    
+    // Export Data
+    document.getElementById('exportDataBtn').addEventListener('click', function() {
+      exportAllData();
+    });
+    
+    // File Drop Area
+    const fileDropArea = document.getElementById('fileDropArea');
+    const fileInput = document.getElementById('fileInput');
+    
+    fileDropArea.addEventListener('click', function() {
+      fileInput.click();
+    });
+    
+    fileDropArea.addEventListener('dragover', function(e) {
+      e.preventDefault();
+      fileDropArea.classList.add('active');
+    });
+    
+    fileDropArea.addEventListener('dragleave', function() {
+      fileDropArea.classList.remove('active');
+    });
+    
+    fileDropArea.addEventListener('drop', function(e) {
+      e.preventDefault();
+      fileDropArea.classList.remove('active');
+      
+      if (e.dataTransfer.files.length > 0) {
+        handleFileUpload(e.dataTransfer.files[0]);
+      }
+    });
+    
+    fileInput.addEventListener('change', function() {
+      if (fileInput.files.length > 0) {
+        handleFileUpload(fileInput.files[0]);
+      }
+    });
+    
+    function handleFileUpload(file) {
+      const feedback = document.getElementById('importFeedback');
+      
+      if (file.type !== 'application/json') {
+        feedback.innerHTML = `<div class="error-message">${translations[currentLang].invalid_file}</div>`;
+        return;
+      }
+      
+      const reader = new FileReader();
+      
+      reader.onload = function(e) {
+        const result = importAllData(e.target.result);
+        
+        if (result === true) {
+          feedback.innerHTML = `<div class="success-message">${translations[currentLang].import_success}</div>`;
+          
+          // Refresh UI with imported data
+          renderPatientsList();
+          loadPatientOptions();
+          renderTestsList();
+          renderReports(getTestResults());
+          renderCategories();
+          renderTestDefinitions();
+          renderPrintHistory();
+        } else {
+          feedback.innerHTML = `<div class="error-message">${translations[currentLang].import_error}${result}</div>`;
+        }
+      };
+      
+      reader.readAsText(file);
+    }
+    
+    // --- Language Toggle ---
+    document.getElementById('langToggle').addEventListener('click', toggleLanguage);
+    
+    // --- Initialize ---
+    function init() {
+      // Create DataURLs for logos to avoid CSP issues
+      createLogoDataURLs();
+      
+      // Set today's date as default for test date fields
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('testDate').value = today;
+      
+      // Apply stored language preference
+      applyLanguage();
+      
+      // Generate test categories for test entry
+      generateTestCategories();
+      
+      // Check login status
+      if (!isLoggedIn()) {
+        showLoginScreen();
+      } else {
+        hideLoginScreen();
+      }
+      
+      // Run initial backup if needed
+      if (!localStorage.getItem('autoBackup')) {
+        autoBackup();
+      }
+    }
+    
+    // Create Data URLs for logos to avoid CSP issues
+    function createLogoDataURLs() {
+      // Create a simple lab logo - adjusted to fit properly within the circle frame
+      const medLogoCanvas = document.createElement('canvas');
+      medLogoCanvas.width = 100;
+      medLogoCanvas.height = 100;
+      
+      const ctx = medLogoCanvas.getContext('2d');
+      
+      // Circle background
+      ctx.beginPath();
+      ctx.arc(50, 50, 45, 0, Math.PI * 2);
+      ctx.fillStyle = '#4682B4';
+      ctx.fill();
+      
+      // Make the lab equipment fit better inside the circle
+      // Lab flask in the center (scaled down a bit)
+      ctx.beginPath();
+      ctx.moveTo(35, 30);
+      ctx.lineTo(42, 70);
+      ctx.lineTo(58, 70);
+      ctx.lineTo(65, 30);
+      ctx.closePath();
+      ctx.fillStyle = 'white';
+      ctx.fill();
+      
+      // Liquid in flask
+      ctx.beginPath();
+      ctx.moveTo(42, 55);
+      ctx.lineTo(42, 70);
+      ctx.lineTo(58, 70);
+      ctx.lineTo(58, 55);
+      ctx.closePath();
+      ctx.fillStyle = '#c62828';
+      ctx.fill();
+      
+      // Lab tube left (scaled down)
+      ctx.beginPath();
+      ctx.moveTo(28, 30);
+      ctx.lineTo(28, 70);
+      ctx.lineTo(35, 70);
+      ctx.lineTo(35, 30);
+      ctx.closePath();
+      ctx.fillStyle = 'white';
+      ctx.fill();
+      
+      // Lab tube right (scaled down)
+      ctx.beginPath();
+      ctx.moveTo(65, 30);
+      ctx.lineTo(65, 70);
+      ctx.lineTo(72, 70);
+      ctx.lineTo(72, 30);
+      ctx.closePath();
+      ctx.fillStyle = 'white';
+      ctx.fill();
+      
+      // Red liquid in left tube
+      ctx.beginPath();
+      ctx.moveTo(28, 45);
+      ctx.lineTo(28, 70);
+      ctx.lineTo(35, 70);
+      ctx.lineTo(35, 45);
+      ctx.closePath();
+      ctx.fillStyle = '#c62828';
+      ctx.fill();
+      
+      // Set image src attributes to data URLs
+      const medLogoSrc = medLogoCanvas.toDataURL('image/png');
+      
+      // Create header image
+      const headerCanvas = document.createElement('canvas');
+      headerCanvas.width = 600;
+      headerCanvas.height = 100;
+      
+      const hctx = headerCanvas.getContext('2d');
+      
+      // Fill background
+      hctx.fillStyle = 'white';
+      hctx.fillRect(0, 0, 600, 100);
+      
+      // Red accent lines
+      hctx.fillStyle = '#c62828';
+      hctx.fillRect(0, 0, 600, 5);
+      hctx.fillRect(0, 95, 600, 5);
+      
+      // Header text
+      hctx.font = 'bold 24px Arial';
+      hctx.fillStyle = '#c62828';
+      hctx.textAlign = 'center';
+      hctx.fillText('MEDICAL LABORATORY', 300, 35);
+      
+      hctx.font = '18px Arial';
+      hctx.fillStyle = '#4682B4';
+      hctx.fillText('ALAWLABY MEDICAL LAB CENTER', 300, 65);
+      
+      hctx.font = '14px Arial';
+      hctx.fillStyle = '#333';
+      hctx.fillText('Tel: +123 456 7890 | Email: info@alawlab.com', 300, 85);
+      
+      const headerSrc = headerCanvas.toDataURL('image/png');
+      
+      // Set all images with these sources
+      document.querySelectorAll('img[src="medlogo.png"]').forEach(img => {
+        img.src = medLogoSrc;
+      });
+      
+      document.querySelectorAll('img[src="alawhead.png"]').forEach(img => {
+        img.src = headerSrc;
+      });
+    }
+    
+    // Initialize app
+    init();
+  </script>
+
+
+</body></html>
